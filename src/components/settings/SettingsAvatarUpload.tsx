@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { Upload, User } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MAX_AVATAR_LABEL, validateAvatarFile } from "@/lib/avatar";
 
 interface SettingsAvatarUploadProps {
     value: string;
@@ -10,8 +11,6 @@ interface SettingsAvatarUploadProps {
     name: string;
     disabled?: boolean;
 }
-
-const MAX_SIZE_MB = 5;
 
 export function SettingsAvatarUpload({ value, onChange, name, disabled }: SettingsAvatarUploadProps) {
     const [isDragging, setIsDragging] = useState(false);
@@ -22,12 +21,9 @@ export function SettingsAvatarUpload({ value, onChange, name, disabled }: Settin
         (file: File) => {
             setError(null);
 
-            if (!file.type.startsWith("image/")) {
-                setError("Please upload an image file (JPG, PNG, WebP, GIF).");
-                return;
-            }
-            if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-                setError(`Image must be smaller than ${MAX_SIZE_MB}MB.`);
+            const validationError = validateAvatarFile(file);
+            if (validationError) {
+                setError(validationError);
                 return;
             }
 
@@ -98,7 +94,7 @@ export function SettingsAvatarUpload({ value, onChange, name, disabled }: Settin
                             {isDragging ? "Drop to upload" : "Click or drag an image"}
                         </p>
                         <p className="text-xs text-muted-foreground mt-0.5">
-                            JPG, PNG, WebP or GIF · Max {MAX_SIZE_MB}MB
+                            JPG, PNG, WebP or GIF · Max {MAX_AVATAR_LABEL}
                         </p>
                     </div>
                 </button>
@@ -110,7 +106,7 @@ export function SettingsAvatarUpload({ value, onChange, name, disabled }: Settin
                 <input
                     ref={inputRef}
                     type="file"
-                    accept="image/*"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
                     onChange={handleChange}
                     className="sr-only"
                     aria-hidden="true"

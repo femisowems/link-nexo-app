@@ -7,6 +7,8 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
+import { RATE_LIMITS, checkRateLimit, rateLimitMessage } from "@/lib/rate-limit";
+import { validateAvatarUrl } from "@/lib/avatar";
 
 // ─── Update Email ──────────────────────────────────────────────────────────────
 
@@ -18,6 +20,9 @@ const UpdateEmailSchema = z.object({
 export async function updateEmail(formData: FormData): Promise<{ success?: boolean; error?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
+
+    const limit = checkRateLimit(`account-change:${session.user.id}`, RATE_LIMITS.accountChange);
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
 
     const parsed = UpdateEmailSchema.safeParse({
         email: formData.get("email"),
@@ -57,6 +62,9 @@ const UpdatePasswordSchema = z.object({
 export async function updatePassword(formData: FormData): Promise<{ success?: boolean; error?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
+
+    const limit = checkRateLimit(`account-change:${session.user.id}`, RATE_LIMITS.accountChange);
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
 
     const parsed = UpdatePasswordSchema.safeParse({
         currentPassword: formData.get("currentPassword"),
@@ -101,6 +109,14 @@ export async function updateProfileInfo(
 
     const parsed = UpdateProfileInfoSchema.safeParse(data);
     if (!parsed.success) return { error: parsed.error.issues[0].message };
+
+    // Avatar size/type cap (base64 in DB). An unchanged avatar is left
+    // alone so profiles saved under the old, larger cap can still edit
+    // other fields; any new avatar must meet the current cap.
+    if (parsed.data.avatarUrl !== undefined && parsed.data.avatarUrl !== (profile.avatarUrl ?? "")) {
+        const avatarError = validateAvatarUrl(parsed.data.avatarUrl);
+        if (avatarError) return { error: avatarError };
+    }
 
     // Update per-profile fields
     const updateData: Partial<typeof profiles.$inferInsert> = {

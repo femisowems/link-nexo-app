@@ -7,6 +7,7 @@ import { users } from "@/db/schema"; // Import accounts too if needed later
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
+import { RATE_LIMITS, checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
     adapter: DrizzleAdapter(db),
@@ -17,11 +18,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 email: { label: "Email", type: "email" },
                 password: { label: "Password", type: "password" },
             },
-            authorize: async (credentials) => {
+            authorize: async (credentials, request) => {
                 const parsed = z.object({ email: z.string().email(), password: z.string().min(6) }).safeParse(credentials);
                 if (!parsed.success) return null;
 
                 const { email, password } = parsed.data;
+
+                // Blunt credential stuffing: 10 attempts / 15 min per
+                // IP + email. Returning null keeps the generic
+                // "invalid email or password" error, so this reveals
+                // nothing about whether the account exists.
+                const limit = checkRateLimit(
+                    `login:${getClientIp(request.headers)}:${email.toLowerCase()}`,
+                    RATE_LIMITS.login
+                );
+                if (!limit.allowed) return null;
                 const user = await db.query.users.findFirst({ where: eq(users.email, email) });
 
                 if (!user) {

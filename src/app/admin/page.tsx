@@ -10,6 +10,7 @@ import { LinkList } from "@/components/links/LinkList";
 import { redirect } from "next/navigation";
 import { uniqueNamesGenerator, adjectives, animals } from 'unique-names-generator';
 import { parseLocation } from "@/lib/utils";
+import { validateHandle } from "@/lib/handles";
 import { UnverifiedEmailBanner } from "@/components/profile/UnverifiedEmailBanner";
 
 import { AlertCircle, UserPlus, AtSign, ArrowRight } from "lucide-react";
@@ -51,23 +52,26 @@ function CreateProfile({ userId }: { userId: string }) {
                     // Clean the handle
                     handle = handle.toLowerCase().replace(/[^a-z0-9_-]/g, "");
 
-                    // Check uniqueness and retry until unique if handle is taken
-                    let isUnique = false;
-                    while (!isUnique) {
-                        const existingProfile = await db.query.profiles.findFirst({
-                            where: eq(profiles.handle, handle)
-                        });
+                    // Enforce format + reserved names, and retry with a
+                    // generated handle if the chosen one is taken,
+                    // reserved, or invalid (same fallback as taken).
+                    for (let attempt = 0; attempt < 10; attempt++) {
+                        const validation = validateHandle(handle);
+                        const existingProfile = validation.ok
+                            ? await db.query.profiles.findFirst({
+                                where: eq(profiles.handle, handle)
+                            })
+                            : null;
 
-                        if (existingProfile) {
-                            handle = uniqueNamesGenerator({
-                                dictionaries: [adjectives, animals],
-                                separator: '',
-                                style: 'lowerCase'
-                            });
-                        } else {
-                            isUnique = true;
-                        }
+                        if (validation.ok && !existingProfile) break;
+
+                        handle = uniqueNamesGenerator({
+                            dictionaries: [adjectives, animals],
+                            separator: '',
+                            style: 'lowerCase'
+                        });
                     }
+                    if (!validateHandle(handle).ok) return;
 
                     // Create Profile
                     const [newProfile] = await db.insert(profiles).values({
@@ -111,6 +115,8 @@ function CreateProfile({ userId }: { userId: string }) {
                                 className="w-full pl-11 pr-4 py-3.5 bg-background border border-border/60 hover:border-border rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-base placeholder:text-muted-foreground/50"
                                 required
                                 pattern="[a-zA-Z0-9_-]+"
+                                minLength={3}
+                                maxLength={30}
                                 title="Letters, numbers, underscores, and hyphens only"
                             />
                         </div>

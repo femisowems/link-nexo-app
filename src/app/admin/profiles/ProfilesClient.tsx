@@ -105,7 +105,7 @@ function CreateProfileModal({ onClose }: { onClose: () => void }) {
                                 placeholder="yourhandle"
                                 required
                                 minLength={3}
-                                maxLength={32}
+                                maxLength={30}
                                 autoFocus
                                 className="w-full h-11 pl-9 pr-4 rounded-xl text-sm border border-border bg-muted/30 text-foreground placeholder:text-muted-foreground/60 outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground/30 transition-all font-mono"
                             />

@@ -9,8 +9,20 @@ import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";
+import { headers } from "next/headers";
+import {
+    RATE_LIMITS,
+    checkRateLimit,
+    getClientIp,
+    rateLimitMessage,
+} from "@/lib/rate-limit";
+import { validateHandle } from "@/lib/handles";
 
 import { mockData } from "@/data/mock-data";
+
+async function clientIp(): Promise<string> {
+    return getClientIp(await headers());
+}
 
 // --- Auth Actions ---
 
@@ -30,6 +42,9 @@ export async function signUpUser(formData: {
     password: string;
     confirmPassword: string;
 }): Promise<{ success?: boolean; error?: string; fieldErrors?: Record<string, string> }> {
+    const limit = checkRateLimit(`signup:${await clientIp()}`, RATE_LIMITS.signup);
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
+
     const parsed = signUpSchema.safeParse(formData);
     if (!parsed.success) {
         const fieldErrors: Record<string, string> = {};
@@ -75,27 +90,39 @@ export async function signUpUser(formData: {
 // --- Email Token Actions ---
 
 export async function requestPasswordReset(email: string) {
+    const normalizedEmail = email.trim().toLowerCase();
+    // Checked before the account lookup and keyed by the submitted
+    // email, so a rate-limit error reveals nothing about registration.
+    const limit = checkRateLimit(
+        `password-reset-request:${await clientIp()}:${normalizedEmail}`,
+        RATE_LIMITS.passwordResetRequest
+    );
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
+
     // Always return success to avoid leaking which emails are registered
-    const user = await db.query.users.findFirst({ where: eq(users.email, email.toLowerCase()) });
+    const user = await db.query.users.findFirst({ where: eq(users.email, normalizedEmail) });
     if (!user) return { success: true };
 
     // Delete any existing reset tokens for this email
     await db.delete(emailTokens)
-        .where(and(eq(emailTokens.identifier, email), eq(emailTokens.type, "password_reset")));
+        .where(and(eq(emailTokens.identifier, normalizedEmail), eq(emailTokens.type, "password_reset")));
 
     const token = crypto.randomUUID();
     await db.insert(emailTokens).values({
         type: "password_reset",
-        identifier: email,
+        identifier: normalizedEmail,
         token,
         expires: new Date(Date.now() + 60 * 60 * 1000), // 1 hour
     });
 
-    await sendPasswordResetEmail(email, token);
+    await sendPasswordResetEmail(normalizedEmail, token);
     return { success: true };
 }
 
 export async function resetPassword(token: string, newPassword: string) {
+    const limit = checkRateLimit(`password-reset:${await clientIp()}`, RATE_LIMITS.passwordReset);
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
+
     if (!token || newPassword.length < 8) {
         return { error: "Invalid request." };
     }
@@ -126,6 +153,12 @@ export async function sendVerificationEmailAction() {
 
     const email = session.user.email;
 
+    const limit = checkRateLimit(
+        `resend-verification:${email.toLowerCase()}`,
+        RATE_LIMITS.resendVerification
+    );
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
+
     await db.delete(emailTokens)
         .where(and(eq(emailTokens.identifier, email), eq(emailTokens.type, "email_verification")));
 
@@ -142,6 +175,9 @@ export async function sendVerificationEmailAction() {
 }
 
 export async function verifyEmail(token: string) {
+    const limit = checkRateLimit(`email-verify:${await clientIp()}`, RATE_LIMITS.emailVerify);
+    if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
+
     if (!token) return { error: "Missing token." };
 
     const record = await db.query.emailTokens.findFirst({
@@ -168,9 +204,9 @@ export async function createProfile(formData: FormData): Promise<{ success?: boo
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
 
-    const handle = (formData.get("handle") as string ?? "").trim().toLowerCase();
-    if (!handle || handle.length < 3) return { error: "Handle must be at least 3 characters." };
-    if (!/^[a-z0-9_-]+$/.test(handle)) return { error: "Handle can only contain letters, numbers, hyphens, or underscores." };
+    const validation = validateHandle(formData.get("handle") as string ?? "");
+    if (!validation.ok) return { error: validation.error };
+    const handle = validation.handle;
 
     // Uniqueness check
     const existing = await db.query.profiles.findFirst({ where: eq(profiles.handle, handle) });
