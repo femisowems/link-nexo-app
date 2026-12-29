@@ -155,14 +155,14 @@ function LoginForm() {
             {/* Admin demo panel */}
             <aside
                 aria-label="Admin demo"
-                className="mx-auto w-full max-w-[420px] rounded-[26px] bg-[#07332a] px-7 py-8 text-white shadow-[0_18px_40px_rgba(7,51,42,.25)] lg:mx-0 lg:max-w-[400px]"
+                className="mx-auto w-full max-w-[420px] rounded-[26px] bg-[#3d2113] px-7 py-8 text-white shadow-[0_18px_40px_rgba(61,33,19,.25)] lg:mx-0 lg:max-w-[400px]"
                 style={{
                     backgroundImage:
-                        "radial-gradient(rgba(200,241,105,.15) 1.2px, transparent 1.3px)",
+                        "radial-gradient(rgba(242,184,128,.16) 1.2px, transparent 1.3px)",
                     backgroundSize: "18px 18px",
                 }}
             >
-                <span className="inline-block rounded-full border border-[#cdeaa4] bg-[#e9f7d8] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#33510a]">
+                <span className="inline-block rounded-full border border-[#e0a468] bg-[#fbe3c8] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#5c2c0e]">
                     Sample data
                 </span>
                 <h2
@@ -171,7 +171,7 @@ function LoginForm() {
                 >
                     Try the admin demo
                 </h2>
-                <p className="mt-3 text-[.95rem] leading-relaxed text-[#cfe3d6]">
+                <p className="mt-3 text-[.95rem] leading-relaxed text-[#efd3b8]">
                     One click into a sample account — add, reorder, hide and
                     schedule links, try the themes, and see the preview update.
                     Everything resets to the sample profile on the next demo
@@ -181,21 +181,21 @@ function LoginForm() {
                     type="button"
                     onClick={handleDemoLogin}
                     disabled={isDemoLoading}
-                    className="mt-6 inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#c8f169] px-6 py-3 font-bold text-[#17300a] transition-colors hover:bg-[#d4f78a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f169] disabled:opacity-70"
+                    className="mt-6 inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f2b880] px-6 py-3 font-bold text-[#3d1c08] transition-colors hover:bg-[#f7c491] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b880] disabled:opacity-70"
                 >
                     {isDemoLoading && <Loader2 className="auth-spinner" />}
                     Open the admin demo
                 </button>
-                <p className="mt-4 text-center text-[.9rem] text-[#cfe3d6]">
+                <p className="mt-4 text-center text-[.9rem] text-[#efd3b8]">
                     Or see it as a visitor:{" "}
                     <Link
                         href="/sample-demo"
-                        className="font-bold text-[#c8f169] underline decoration-[#c8f169]/50 underline-offset-4 hover:decoration-[#c8f169]"
+                        className="font-bold text-[#f2b880] underline decoration-[#f2b880]/50 underline-offset-4 hover:decoration-[#f2b880]"
                     >
                         the sample profile
                     </Link>
                 </p>
-                <p className="mt-5 border-t border-white/15 pt-4 text-[.82rem] leading-relaxed text-[#9fc4ae]">
+                <p className="mt-5 border-t border-white/15 pt-4 text-[.82rem] leading-relaxed text-[#d9ab7f]">
                     Shared demo account with sample data only — no password, and
                     account settings stay locked.
                 </p>
