@@ -130,3 +130,7 @@ Sample profile in the dashboard editor (sample data):
 
 **Femi Sowemimo** — StarterDev
 Portfolio: [ssowemimo.com](https://ssowemimo.com)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

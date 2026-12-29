@@ -17,6 +17,7 @@ import {
     rateLimitMessage,
 } from "@/lib/rate-limit";
 import { validateHandle } from "@/lib/handles";
+import { ownsProfile, ownsProfileResource } from "@/lib/ownership";
 
 import { mockData } from "@/data/mock-data";
 
@@ -264,7 +265,7 @@ export async function deleteProfile(profileId: string): Promise<{ success?: bool
     if (!session?.user?.id) return { error: "Unauthorized." };
 
     const profile = await db.query.profiles.findFirst({ where: eq(profiles.id, profileId) });
-    if (!profile || profile.userId !== session.user.id) return { error: "Profile not found or unauthorized." };
+    if (!ownsProfile(session.user.id, profile)) return { error: "Profile not found or unauthorized." };
 
     await db.delete(profiles).where(eq(profiles.id, profileId));
     revalidatePath("/admin/profiles");
@@ -377,7 +378,7 @@ export async function duplicateLink(id: string) {
         with: { profile: true },
     });
 
-    if (!original || original.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, original)) {
         throw new Error("Unauthorized");
     }
 
@@ -418,7 +419,7 @@ export async function updateLink(id: string, data: Partial<typeof links.$inferIn
         with: { profile: true }
     });
 
-    if (!link || link.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, link)) {
         throw new Error("Unauthorized");
     }
 
@@ -448,7 +449,7 @@ export async function deleteLink(id: string) {
         with: { profile: true }
     });
 
-    if (!link || link.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, link)) {
         throw new Error("Unauthorized");
     }
 
@@ -477,7 +478,7 @@ export async function reorderLinks(items: { id: string; order: number }[]) {
         with: { profile: true }
     });
 
-    if (!firstLink || firstLink.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, firstLink)) {
         throw new Error("Unauthorized");
     }
 
@@ -533,7 +534,7 @@ export async function updateSocial(id: string, data: Partial<typeof socials.$inf
         with: { profile: true }
     });
 
-    if (!social || social.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, social)) {
         throw new Error("Unauthorized");
     }
 
@@ -551,7 +552,7 @@ export async function deleteSocial(id: string) {
         with: { profile: true }
     });
 
-    if (!social || social.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, social)) {
         throw new Error("Unauthorized");
     }
 
@@ -569,7 +570,7 @@ export async function reorderSocials(items: { id: string; order: number }[]) {
         with: { profile: true }
     });
 
-    if (!firstSocial || firstSocial.profile.userId !== session.user.id) {
+    if (!ownsProfileResource(session.user.id, firstSocial)) {
         throw new Error("Unauthorized");
     }
 
