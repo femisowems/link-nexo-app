@@ -18,7 +18,7 @@ import {
 } from "@/lib/rate-limit";
 import { validateHandle } from "@/lib/handles";
 import { ownsProfile, ownsProfileResource } from "@/lib/ownership";
-import { isDemoEmail } from "@/lib/demo";
+import { isDemoEmail } from "@/lib/demo-account";
 
 import { mockData } from "@/data/mock-data";
 

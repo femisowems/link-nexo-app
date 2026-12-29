@@ -1,27 +1,16 @@
 /**
- * Admin demo account constants.
+ * Admin demo sample content.
  *
- * The demo is a single shared, sample-labelled account. Its username
- * and password are public by design and displayed on /login; visitors
- * sign in through the normal credentials form, and src/auth.ts resets
- * the demo profile to sample state on every successful demo sign-in
- * (see src/lib/demo-server.ts). Account-level
+ * The demo is a single sample-labelled account whose credentials are
+ * private: they live only in server environment variables (see
+ * src/lib/demo-account.ts) and are never displayed in the public UI.
+ * src/auth.ts resets the demo profile to this sample state on every
+ * successful demo sign-in (see src/lib/demo-server.ts). Account-level
  * changes (email, password, profile create/delete, password reset)
- * are blocked for this email wherever they are implemented.
+ * are blocked for the demo account wherever they are implemented.
  */
-export const DEMO_EMAIL = "demo@starterdev.com";
-/** Public demo password, displayed on /login next to the username. */
-export const DEMO_PASSWORD = "linknexo-demo";
 export const DEMO_HANDLE = "sample-demo";
 export const DEMO_NAME = "Sample Demo";
-
-export function isDemoEmail(email: string | null | undefined): boolean {
-    return !!email && email.trim().toLowerCase() === DEMO_EMAIL;
-}
-
-export function isDemoPassword(password: string | null | undefined): boolean {
-    return password === DEMO_PASSWORD;
-}
 
 export const DEMO_PROFILE = {
     name: "Sample Demo",
