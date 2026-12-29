@@ -10,6 +10,7 @@ import bcrypt from "bcryptjs";
 import { RATE_LIMITS, checkRateLimit, rateLimitMessage } from "@/lib/rate-limit";
 import { validateAvatarUrl } from "@/lib/avatar";
 import { ownsProfile } from "@/lib/ownership";
+import { isDemoEmail } from "@/lib/demo";
 
 // ─── Update Email ──────────────────────────────────────────────────────────────
 
@@ -21,6 +22,7 @@ const UpdateEmailSchema = z.object({
 export async function updateEmail(formData: FormData): Promise<{ success?: boolean; error?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
+    if (isDemoEmail(session.user.email)) return { error: "The demo account email cannot be changed." };
 
     const limit = checkRateLimit(`account-change:${session.user.id}`, RATE_LIMITS.accountChange);
     if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
@@ -63,6 +65,7 @@ const UpdatePasswordSchema = z.object({
 export async function updatePassword(formData: FormData): Promise<{ success?: boolean; error?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
+    if (isDemoEmail(session.user.email)) return { error: "The demo account has no password to change." };
 
     const limit = checkRateLimit(`account-change:${session.user.id}`, RATE_LIMITS.accountChange);
     if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };

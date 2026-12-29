@@ -18,6 +18,7 @@ import {
 } from "@/lib/rate-limit";
 import { validateHandle } from "@/lib/handles";
 import { ownsProfile, ownsProfileResource } from "@/lib/ownership";
+import { isDemoEmail } from "@/lib/demo";
 
 import { mockData } from "@/data/mock-data";
 
@@ -57,6 +58,10 @@ export async function signUpUser(formData: {
     }
 
     const { name, email, password } = parsed.data;
+
+    if (isDemoEmail(email)) {
+        return { fieldErrors: { email: "That email is reserved for the demo account." } };
+    }
 
     // Check for duplicate email
     const existing = await db.query.users.findFirst({ where: eq(users.email, email) });
@@ -99,6 +104,9 @@ export async function requestPasswordReset(email: string) {
         RATE_LIMITS.passwordResetRequest
     );
     if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
+
+    // The demo account has no password and cannot be reset.
+    if (isDemoEmail(normalizedEmail)) return { success: true };
 
     // Always return success to avoid leaking which emails are registered
     const user = await db.query.users.findFirst({ where: eq(users.email, normalizedEmail) });
@@ -204,6 +212,7 @@ export async function verifyEmail(token: string) {
 export async function createProfile(formData: FormData): Promise<{ success?: boolean; error?: string; profileId?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
+    if (isDemoEmail(session.user.email)) return { error: "The demo account keeps its sample profile. Create your own account to add profiles." };
 
     const validation = validateHandle(formData.get("handle") as string ?? "");
     if (!validation.ok) return { error: validation.error };
@@ -263,6 +272,7 @@ export async function createProfile(formData: FormData): Promise<{ success?: boo
 export async function deleteProfile(profileId: string): Promise<{ success?: boolean; error?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
+    if (isDemoEmail(session.user.email)) return { error: "The demo sample profile cannot be deleted." };
 
     const profile = await db.query.profiles.findFirst({ where: eq(profiles.id, profileId) });
     if (!ownsProfile(session.user.id, profile)) return { error: "Profile not found or unauthorized." };
