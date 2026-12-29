@@ -12,6 +12,7 @@ function LoginForm() {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [isDemoLoading, setIsDemoLoading] = useState(false);
     const [error, setError] = useState("");
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -49,6 +50,24 @@ function LoginForm() {
             setError("Something went wrong. Please try again.");
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const handleDemoLogin = async () => {
+        setIsDemoLoading(true);
+        setError("");
+        try {
+            const result = await signIn("demo", { redirect: false });
+            if (result?.error) {
+                setError("The demo is busy right now. Please try again in a moment.");
+            } else {
+                router.push("/admin");
+                router.refresh();
+            }
+        } catch {
+            setError("Something went wrong. Please try again.");
+        } finally {
+            setIsDemoLoading(false);
         }
     };
 
@@ -153,15 +172,20 @@ function LoginForm() {
                     Try the admin demo
                 </h2>
                 <p className="mt-3 text-[.95rem] leading-relaxed text-[#efd3b8]">
-                    The admin demo runs on a sample account — add, reorder,
-                    hide and schedule links, try the themes, and see the
-                    preview update. Everything resets to the sample profile
-                    on the next demo sign-in.
+                    One click into a sample account — add, reorder, hide and
+                    schedule links, try the themes, and see the preview update.
+                    Everything resets to the sample profile on the next demo
+                    sign-in, so explore freely.
                 </p>
-                <p className="mt-4 text-[.9rem] leading-relaxed text-[#efd3b8]">
-                    Demo access is private and available on request — the
-                    sign-in details aren&apos;t published here.
-                </p>
+                <button
+                    type="button"
+                    onClick={handleDemoLogin}
+                    disabled={isDemoLoading}
+                    className="mt-6 inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f2b880] px-6 py-3 font-bold text-[#3d1c08] transition-colors hover:bg-[#f7c491] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b880] disabled:opacity-70"
+                >
+                    {isDemoLoading && <Loader2 className="auth-spinner" />}
+                    Open the admin demo
+                </button>
                 <p className="mt-4 text-center text-[.9rem] text-[#efd3b8]">
                     Or see it as a visitor:{" "}
                     <Link
@@ -172,7 +196,8 @@ function LoginForm() {
                     </Link>
                 </p>
                 <p className="mt-5 border-t border-white/15 pt-4 text-[.82rem] leading-relaxed text-[#d9ab7f]">
-                    Sample data only — account settings stay locked.
+                    Shared demo account with sample data only — no account
+                    needed, and account settings stay locked.
                 </p>
             </aside>
             </div>

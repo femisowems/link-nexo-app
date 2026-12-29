@@ -66,6 +66,30 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 return null;
             },
         }),
+        // One-click admin demo: signs into the shared, sample-labelled
+        // demo account. No credentials are shown publicly — the demo
+        // email/password live only in server env vars (the password
+        // still works in the normal login form for the owner).
+        // Rate-limited like login; each sign-in resets only the demo
+        // account's rows to sample state. See src/lib/demo.ts /
+        // demo-server.ts / demo-account.ts.
+        Credentials({
+            id: "demo",
+            name: "Demo",
+            credentials: {},
+            authorize: async (_credentials, request) => {
+                const limit = checkRateLimit(
+                    `demo-login:${getClientIp(request.headers)}`,
+                    RATE_LIMITS.login
+                );
+                if (!limit.allowed) return null;
+                try {
+                    return await ensureDemoUser();
+                } catch {
+                    return null;
+                }
+            },
+        }),
     ],
     callbacks: {
         async jwt({ token, user }) {
