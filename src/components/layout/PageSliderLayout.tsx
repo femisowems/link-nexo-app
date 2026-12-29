@@ -1,7 +1,7 @@
 "use client";
 import { ArrowDown, ArrowUp, LinkIcon, MapPin, Github, Linkedin, Youtube, Instagram, Mail, Globe, Copy, QrCode, Share, ArrowLeft } from "lucide-react";
 import { XBrandIcon } from "@/components/icons/XBrandIcon";
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import QRCode from "react-qr-code";
 import Image from "next/image";
 
@@ -41,12 +41,13 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
     const { links, socials, name, bio, avatarUrl, handle, location } = profile;
 
     const [copied, setCopied] = useState(false);
-    const [profileUrl, setProfileUrl] = useState("");
     const [showQrCode, setShowQrCode] = useState(false);
-
-    useEffect(() => {
-        setProfileUrl(window.location.origin + '/' + handle);
-    }, [handle]);
+    // Origin is client-only; server snapshot stays empty for hydration.
+    const profileUrl = useSyncExternalStore(
+        () => () => {},
+        () => window.location.origin + '/' + handle,
+        () => ""
+    );
 
     const copyToClipboard = () => {
         if (!profileUrl) return;

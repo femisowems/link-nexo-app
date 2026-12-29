@@ -15,8 +15,12 @@ export default function ForgotPasswordPage() {
         e.preventDefault();
         setError("");
         setIsLoading(true);
-        await requestPasswordReset(email.trim().toLowerCase());
+        const result = await requestPasswordReset(email.trim().toLowerCase());
         setIsLoading(false);
+        if (result?.error) {
+            setError(result.error);
+            return;
+        }
         setSubmitted(true); // Always show success to avoid email enumeration
     };
 

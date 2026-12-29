@@ -7,13 +7,19 @@ import { sendVerificationEmailAction } from "@/app/actions";
 export function UnverifiedEmailBanner() {
     const [dismissed, setDismissed] = useState(false);
     const [sent, setSent] = useState(false);
+    const [error, setError] = useState("");
     const [isPending, startTransition] = useTransition();
 
     if (dismissed) return null;
 
     const handleResend = () => {
         startTransition(async () => {
-            await sendVerificationEmailAction();
+            const result = await sendVerificationEmailAction();
+            if (result?.error) {
+                setError(result.error);
+                return;
+            }
+            setError("");
             setSent(true);
         });
     };
@@ -27,6 +33,7 @@ export function UnverifiedEmailBanner() {
                 ) : (
                     <>
                         <span className="font-medium">Please verify your email address.</span>
+                        {error && <span className="block mt-1" role="alert">{error}</span>}
                         {" "}
                         <button
                             onClick={handleResend}

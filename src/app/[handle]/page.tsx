@@ -93,16 +93,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!profile) {
         return {
-            title: "Profile Not Found",
+            title: "Profile Not Found | Link-Nexo",
+            description: "This profile could not be found on Link-Nexo.",
+            robots: { index: false, follow: false },
         };
     }
 
+    const title = `${profile.name || profile.handle} | Link-Nexo`;
+    const description =
+        profile.bio || `Check out ${profile.handle}'s links on Link-Nexo`;
+    // Only remote avatars can be share images; uploaded avatars are
+    // data URLs stored in the database and are not fetchable by
+    // link-preview crawlers.
+    const shareImage = /^https?:\/\//.test(profile.avatarUrl)
+        ? profile.avatarUrl
+        : undefined;
+
     return {
-        title: `${profile.name || profile.handle} | Link-Nexo`,
-        description: profile.bio || `Check out ${profile.handle}'s links on Link-Nexo`,
+        title,
+        description,
         openGraph: {
-            images: [profile.avatarUrl || ""],
-        }
+            title,
+            description,
+            type: "profile",
+            url: `/${profile.handle}`,
+            siteName: "Link-Nexo",
+            ...(shareImage ? { images: [{ url: shareImage, alt: title }] } : {}),
+        },
+        twitter: {
+            card: "summary",
+            title,
+            description,
+            ...(shareImage ? { images: [shareImage] } : {}),
+        },
     };
 }
 
