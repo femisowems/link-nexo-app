@@ -19,10 +19,10 @@ function LoginForm() {
 
     useEffect(() => {
         if (searchParams.get("registered") === "true") {
-            showToast("Account created! Please sign in.");
+            showToast("Account created! Please log in.");
         }
         if (searchParams.get("reset") === "true") {
-            showToast("Password updated! Please sign in with your new password.");
+            showToast("Password updated! Please log in with your new password.");
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams]);
@@ -61,12 +61,13 @@ function LoginForm() {
                     <div className="auth-logo">
                         <Link2 size={22} strokeWidth={2.5} />
                     </div>
-                    <span className="auth-logo-name">Link Nexo</span>
+                    <span className="auth-logo-name">Link-Nexo</span>
+                    <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-violet-700">Beta</span>
                 </Link>
 
                 <div className="auth-header">
-                    <h1 className="auth-title">Welcome back</h1>
-                    <p className="auth-subtitle">Sign in to manage your profiles</p>
+                    <h1 className="auth-title">Log in to Link-Nexo</h1>
+                    <p className="auth-subtitle">Log in to manage your profiles and links</p>
                 </div>
 
                 {/* Inline error */}
@@ -121,13 +122,13 @@ function LoginForm() {
 
                     <button type="submit" disabled={isLoading} className="auth-submit-btn">
                         {isLoading && <Loader2 className="auth-spinner" />}
-                        Sign In
+                        Log in
                     </button>
                 </form>
 
                 <p className="auth-footer-text">
                     Don&apos;t have an account?{" "}
-                    <Link href="/signup" className="auth-link">Create one</Link>
+                    <Link href="/signup" className="auth-link">Create an account</Link>
                 </p>
             </div>
         </div>

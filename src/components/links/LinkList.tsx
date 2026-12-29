@@ -2,9 +2,6 @@
 
 import { LinkItem } from "@/types";
 import { SortableLink } from "./SortableLink";
-import { LinkCard } from "./LinkCard";
-import { PrimaryOfferRenderer } from "@/components/blocks/primary-offer/PrimaryOfferRenderer";
-import { AVAILABLE_ICONS } from "./IconSelectorModal";
 import {
     DndContext,
     closestCenter,
@@ -31,11 +28,10 @@ interface LinkListProps {
     links: LinkItem[];
     visible?: boolean;
     editable?: boolean;
-    accent?: string;
     profileId: string;
 }
 
-export function LinkList({ links: initialLinks, profileId, visible = true, editable = false, accent = "blue" }: LinkListProps) {
+export function LinkList({ links: initialLinks, profileId, visible = true, editable = false }: LinkListProps) {
     const [isEditable] = useState(editable); // Default to prop value
     const [isSectionVisible] = useState(visible);
     const { showToast } = useToast();
@@ -126,64 +122,15 @@ export function LinkList({ links: initialLinks, profileId, visible = true, edita
     };
 
 
-    let primary: LinkItem | undefined;
-    const sortableItems: LinkItem[] = [];
-
-    for (const link of optimisticLinks) {
-        if (!primary && link.variant === "primaryOffer") {
-            primary = link;
-        } else {
-            sortableItems.push(link.variant === "primaryOffer" && primary ? { ...link, variant: "featured" } : link);
-        }
-    }
-
-    const primaryIconRecord = primary?.icon ? AVAILABLE_ICONS.find(i => i.id === primary?.icon) : null;
-    const PrimaryIconCmp = primaryIconRecord?.icon;
+    // Every link renders as a normal link card, whatever legacy variant
+    // value may still be stored on the row.
+    const sortableItems: LinkItem[] = optimisticLinks;
 
     return (
         <div className={cn(
             "w-full max-w-lg mx-auto transition-opacity duration-300 flex flex-col gap-4",
             !isSectionVisible && "opacity-50 grayscale"
         )}>
-
-            {/* Primary Offer Rendering */}
-            {primary && (
-                <div className="w-full relative group mb-4">
-                    {isEditable ? (
-                        <div className="relative border-[1.5px] border-border/60 bg-card rounded-2xl shadow-sm mt-3 pt-1">
-                            <div className="absolute -top-3 left-4 bg-background px-3 py-0.5 text-[10.5px] font-bold text-foreground uppercase tracking-widest z-10 border-[1.5px] border-border/60 rounded-full shadow-sm">
-                                Primary Offer
-                            </div>
-                            <LinkCard
-                                link={primary}
-                                editable={true}
-                                onToggleVisibility={handleToggleVisibility}
-                                onDelete={handleDeleteLink}
-                                onDuplicate={handleDuplicateLink}
-                            // We explicitly do NOT pass a drag handle here, meaning the item is pinned 📌
-                            />
-                        </div>
-                    ) : (
-                        <div className="w-full relative group">
-                            <PrimaryOfferRenderer
-                                title={primary.title}
-                                description={primary.subtitle}
-                                href={primary.href}
-                                icon={PrimaryIconCmp}
-                                ctaLabel={primary.ctaLabel}
-                                price={primary.price}
-                                originalPrice={primary.originalPrice}
-                                rating={primary.rating}
-                                thumbnailUrl={primary.thumbnailUrl}
-                                layout={primary.layout}
-                                template={(primary.template as "elevated" | "minimal" | "banner" | "split") || undefined}
-                                badge={primary.badge === "NEW" || primary.badge === "FEATURED" || primary.badge === "LIVE" ? primary.badge : primary.badge}
-                                accent={primary.accent || accent}
-                            />
-                        </div>
-                    )}
-                </div>
-            )}
 
             <nav aria-label="Main Navigation">
                 <DndContext
@@ -198,7 +145,7 @@ export function LinkList({ links: initialLinks, profileId, visible = true, edita
                         disabled={!isEditable}
                     >
                         <ul className="flex flex-col space-y-2 relative min-h-[50px]">
-                            {sortableItems.length === 0 && !primary && (
+                            {sortableItems.length === 0 && (
                                 <div className="flex flex-col items-center justify-center py-12 text-center space-y-3">
                                     <p className="text-muted-foreground font-medium">No links yet.</p>
                                 </div>

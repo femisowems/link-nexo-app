@@ -55,12 +55,13 @@ export default function SignUpPage() {
                     <div className="auth-logo">
                         <Link2 size={22} strokeWidth={2.5} />
                     </div>
-                    <span className="auth-logo-name">Link Nexo</span>
+                    <span className="auth-logo-name">Link-Nexo</span>
+                    <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-violet-700">Beta</span>
                 </Link>
 
                 <div className="auth-header">
-                    <h1 className="auth-title">Create your account</h1>
-                    <p className="auth-subtitle">Fill in the details below to get started</p>
+                    <h1 className="auth-title">Create your Link-Nexo account</h1>
+                    <p className="auth-subtitle">Link-Nexo is in beta. Create an account to claim your handle and add your links.</p>
                 </div>
 
                 {/* Global error */}
@@ -163,13 +164,13 @@ export default function SignUpPage() {
 
                     <button type="submit" disabled={isLoading} className="auth-submit-btn">
                         {isLoading && <Loader2 className="auth-spinner" />}
-                        Create Account
+                        Create account
                     </button>
                 </form>
 
                 <p className="auth-footer-text">
                     Already have an account?{" "}
-                    <Link href="/login" className="auth-link">Sign in</Link>
+                    <Link href="/login" className="auth-link">Log in</Link>
                 </p>
             </div>
         </div>
