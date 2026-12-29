@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_EMAIL, DEMO_HANDLE, DEMO_LINKS, isDemoEmail } from "./demo";
+import { DEMO_EMAIL, DEMO_HANDLE, DEMO_LINKS, DEMO_PASSWORD, isDemoEmail, isDemoPassword } from "./demo";
 import { validateHandle } from "./handles";
 
 describe("demo account", () => {
@@ -13,6 +13,14 @@ describe("demo account", () => {
         expect(isDemoEmail("someone@example.com")).toBe(false);
         expect(isDemoEmail(null)).toBe(false);
         expect(isDemoEmail(undefined)).toBe(false);
+    });
+
+    it("public demo password is the displayed one", () => {
+        expect(DEMO_PASSWORD).toBe("linknexo-demo");
+        expect(isDemoPassword(DEMO_PASSWORD)).toBe(true);
+        expect(isDemoPassword("wrong-password")).toBe(false);
+        expect(isDemoPassword(null)).toBe(false);
+        expect(isDemoPassword(undefined)).toBe(false);
     });
 
     it("demo handle passes handle validation", () => {

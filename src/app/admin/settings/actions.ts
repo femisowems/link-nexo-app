@@ -65,7 +65,7 @@ const UpdatePasswordSchema = z.object({
 export async function updatePassword(formData: FormData): Promise<{ success?: boolean; error?: string }> {
     const session = await auth();
     if (!session?.user?.id) return { error: "Unauthorized." };
-    if (isDemoEmail(session.user.email)) return { error: "The demo account has no password to change." };
+    if (isDemoEmail(session.user.email)) return { error: "The demo account password cannot be changed." };
 
     const limit = checkRateLimit(`account-change:${session.user.id}`, RATE_LIMITS.accountChange);
     if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
