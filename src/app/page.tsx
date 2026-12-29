@@ -366,7 +366,7 @@ export default function Home() {
                 </div>
 
                 <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 font-medium">
-                    <p>&copy; {new Date().getFullYear()} StarterDev. Link-Nexo (Beta).</p>
+                    <p>&copy; {new Date().getFullYear()} StarterDev. Link-Nexo (Beta) — MIT License.</p>
                     <div className="flex items-center gap-2">
                         <span>Built with</span>
                         <span className="text-red-500">❤️</span>
