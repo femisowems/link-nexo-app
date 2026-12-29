@@ -9,6 +9,7 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { RATE_LIMITS, checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureDemoUser } from "@/lib/demo-server";
+import { isDemoEmail, isDemoPassword } from "@/lib/demo";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
     adapter: DrizzleAdapter(db),
@@ -34,6 +35,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                     RATE_LIMITS.login
                 );
                 if (!limit.allowed) return null;
+
+                // Shared admin demo: username/password are displayed on
+                // /login. A correct demo password signs in and resets
+                // the sample profile; a wrong one fails like any other
+                // login and resets nothing.
+                if (isDemoEmail(email)) {
+                    if (!isDemoPassword(password)) return null;
+                    try {
+                        return await ensureDemoUser();
+                    } catch {
+                        return null;
+                    }
+                }
+
                 const user = await db.query.users.findFirst({ where: eq(users.email, email) });
 
                 if (!user) {
@@ -48,27 +63,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 if (passwordsMatch) return user;
 
                 return null;
-            },
-        }),
-        // One-click admin demo: signs into the shared, sample-labelled
-        // demo account (no password exists to publish). Rate-limited
-        // like login; each sign-in resets the demo profile to sample
-        // state. See src/lib/demo.ts / demo-server.ts.
-        Credentials({
-            id: "demo",
-            name: "Demo",
-            credentials: {},
-            authorize: async (_credentials, request) => {
-                const limit = checkRateLimit(
-                    `demo-login:${getClientIp(request.headers)}`,
-                    RATE_LIMITS.login
-                );
-                if (!limit.allowed) return null;
-                try {
-                    return await ensureDemoUser();
-                } catch {
-                    return null;
-                }
             },
         }),
     ],

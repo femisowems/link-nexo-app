@@ -1,11 +1,13 @@
 import { db } from "@/db";
 import { links, profiles, socials, users } from "@/db/schema";
 import { eq, ne, and } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 import {
     DEMO_EMAIL,
     DEMO_HANDLE,
     DEMO_LINKS,
     DEMO_NAME,
+    DEMO_PASSWORD,
     DEMO_PROFILE,
     DEMO_SOCIALS,
 } from "@/lib/demo";
@@ -13,10 +15,11 @@ import {
 /**
  * Ensure the shared demo account exists and reset it to sample state.
  *
- * Called only from the rate-limited "demo" credentials provider.
- * This is deliberately NOT an unauthenticated reset endpoint: it can
- * only ever touch the dedicated demo user's own rows, it runs as part
- * of signing that user in, and the demo account has no password.
+ * Called only from the credentials provider after the public demo
+ * password has been verified. This is deliberately NOT an
+ * unauthenticated reset endpoint: it can only ever touch the
+ * dedicated demo user's own rows, and it runs as part of signing
+ * that user in.
  * Whatever a previous visitor changed in the demo admin is wiped back
  * to the labelled sample profile on the next demo sign-in.
  */
@@ -32,19 +35,28 @@ export async function ensureDemoUser() {
                 name: DEMO_NAME,
                 email: DEMO_EMAIL,
                 emailVerified: new Date(),
-                // No password: credentials login can never match, and
-                // email/password changes are blocked for this account.
-                password: null,
+                // Public demo password (displayed on /login); email and
+                // password changes are blocked for this account.
+                password: await bcrypt.hash(DEMO_PASSWORD, 12),
             })
             .returning();
         user = created;
-    } else if (user.password || user.name !== DEMO_NAME) {
-        // Keep the demo account passwordless and sample-labelled even
-        // if something managed to change it.
-        await db
-            .update(users)
-            .set({ password: null, name: DEMO_NAME })
-            .where(eq(users.id, user.id));
+    } else {
+        // Keep the demo password set to the public demo password and
+        // the account sample-labelled, even if something changed it.
+        const passwordOk =
+            !!user.password && (await bcrypt.compare(DEMO_PASSWORD, user.password));
+        if (!passwordOk || user.name !== DEMO_NAME) {
+            await db
+                .update(users)
+                .set({
+                    password: passwordOk
+                        ? user.password
+                        : await bcrypt.hash(DEMO_PASSWORD, 12),
+                    name: DEMO_NAME,
+                })
+                .where(eq(users.id, user.id));
+        }
     }
 
     // Remove any extra profiles a visitor created on the demo account.

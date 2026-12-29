@@ -4,15 +4,53 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, Loader2, Link2 } from "lucide-react";
+import { Check, Copy, Eye, EyeOff, Loader2, Link2 } from "lucide-react";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo";
 import { useToast } from "@/components/ui/Toast";
+
+function DemoCredential({ label, value }: { label: string; value: string }) {
+    const [copied, setCopied] = useState(false);
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(value);
+        } catch {
+            // Clipboard unavailable; the value stays selectable in the field.
+        }
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+    };
+    return (
+        <div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#e0a468]">
+                {label}
+            </span>
+            <div className="mt-1 flex items-center gap-2">
+                <input
+                    readOnly
+                    value={value}
+                    aria-label={`Demo ${label.toLowerCase()}`}
+                    onFocus={(e) => e.target.select()}
+                    className="min-h-[44px] w-full min-w-0 rounded-xl border border-white/20 bg-black/25 px-3.5 font-mono text-[.92rem] text-[#fff7ea] outline-none focus:border-[#f2b880]"
+                />
+                <button
+                    type="button"
+                    onClick={copy}
+                    aria-label={`Copy demo ${label.toLowerCase()}`}
+                    className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[#f2b880] px-3.5 text-sm font-bold text-[#3d1c08] transition-colors hover:bg-[#f7c491] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b880]"
+                >
+                    {copied ? <Check size={15} /> : <Copy size={15} />}
+                    {copied ? "Copied" : "Copy"}
+                </button>
+            </div>
+        </div>
+    );
+}
 
 function LoginForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [isDemoLoading, setIsDemoLoading] = useState(false);
     const [error, setError] = useState("");
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -50,24 +88,6 @@ function LoginForm() {
             setError("Something went wrong. Please try again.");
         } finally {
             setIsLoading(false);
-        }
-    };
-
-    const handleDemoLogin = async () => {
-        setIsDemoLoading(true);
-        setError("");
-        try {
-            const result = await signIn("demo", { redirect: false });
-            if (result?.error) {
-                setError("The demo is busy right now. Please try again in a moment.");
-            } else {
-                router.push("/admin");
-                router.refresh();
-            }
-        } catch {
-            setError("Something went wrong. Please try again.");
-        } finally {
-            setIsDemoLoading(false);
         }
     };
 
@@ -172,20 +192,18 @@ function LoginForm() {
                     Try the admin demo
                 </h2>
                 <p className="mt-3 text-[.95rem] leading-relaxed text-[#efd3b8]">
-                    One click into a sample account — add, reorder, hide and
-                    schedule links, try the themes, and see the preview update.
-                    Everything resets to the sample profile on the next demo
-                    sign-in, so explore freely.
+                    Sign in to a sample account with the details below — add,
+                    reorder, hide and schedule links, try the themes, and see
+                    the preview update. Everything resets to the sample
+                    profile on the next demo sign-in, so explore freely.
                 </p>
-                <button
-                    type="button"
-                    onClick={handleDemoLogin}
-                    disabled={isDemoLoading}
-                    className="mt-6 inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f2b880] px-6 py-3 font-bold text-[#3d1c08] transition-colors hover:bg-[#f7c491] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b880] disabled:opacity-70"
-                >
-                    {isDemoLoading && <Loader2 className="auth-spinner" />}
-                    Open the admin demo
-                </button>
+                <div className="mt-5 flex flex-col gap-3.5">
+                    <DemoCredential label="Username" value={DEMO_EMAIL} />
+                    <DemoCredential label="Password" value={DEMO_PASSWORD} />
+                </div>
+                <p className="mt-4 text-[.9rem] leading-relaxed text-[#efd3b8]">
+                    Use these details in the login form to open the admin demo.
+                </p>
                 <p className="mt-4 text-center text-[.9rem] text-[#efd3b8]">
                     Or see it as a visitor:{" "}
                     <Link
@@ -196,8 +214,8 @@ function LoginForm() {
                     </Link>
                 </p>
                 <p className="mt-5 border-t border-white/15 pt-4 text-[.82rem] leading-relaxed text-[#d9ab7f]">
-                    Shared demo account with sample data only — no password, and
-                    account settings stay locked.
+                    Shared demo account with sample data only — account
+                    settings stay locked.
                 </p>
             </aside>
             </div>
