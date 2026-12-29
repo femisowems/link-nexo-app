@@ -8,6 +8,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { RATE_LIMITS, checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { ensureDemoUser } from "@/lib/demo-server";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
     adapter: DrizzleAdapter(db),
@@ -47,6 +48,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 if (passwordsMatch) return user;
 
                 return null;
+            },
+        }),
+        // One-click admin demo: signs into the shared, sample-labelled
+        // demo account (no password exists to publish). Rate-limited
+        // like login; each sign-in resets the demo profile to sample
+        // state. See src/lib/demo.ts / demo-server.ts.
+        Credentials({
+            id: "demo",
+            name: "Demo",
+            credentials: {},
+            authorize: async (_credentials, request) => {
+                const limit = checkRateLimit(
+                    `demo-login:${getClientIp(request.headers)}`,
+                    RATE_LIMITS.login
+                );
+                if (!limit.allowed) return null;
+                try {
+                    return await ensureDemoUser();
+                } catch {
+                    return null;
+                }
             },
         }),
     ],
