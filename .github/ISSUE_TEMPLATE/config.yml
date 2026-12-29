@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and questions
+    url: https://github.com/femisowems/link-nexo-app/blob/main/SUPPORT.md
+    about: Where to get help before opening an issue.
+  - name: Security reports
+    url: https://github.com/femisowems/link-nexo-app/blob/main/SECURITY.md
+    about: Report vulnerabilities privately — never in a public issue.

@@ -4,6 +4,7 @@ import { profiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { parseLocation } from "@/lib/utils";
+import { isLinkVisibleOnPublicPage } from "@/lib/scheduling";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { SocialRow } from "@/components/profile/SocialRow";
 import { LinkList } from "@/components/links/LinkList";
@@ -43,12 +44,7 @@ async function getProfile(handle: string) {
 
     // Filter visible links for public view, including schedule bounds, and transform types
     const visibleLinks: LinkItem[] = userLinks
-        .filter((l) => {
-            if (!l.visible) return false;
-            if (l.startDate && new Date(l.startDate) > now) return false;
-            if (l.endDate && new Date(l.endDate) < now) return false;
-            return true;
-        })
+        .filter((l) => isLinkVisibleOnPublicPage(l, now))
         .map(l => ({
             id: l.id,
             profileId: l.profileId,

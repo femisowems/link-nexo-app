@@ -24,6 +24,16 @@ describe('utils', () => {
             );
             expect(result).toBe('base-class true-class');
         });
+
+        it('should accept arrays and objects, ignoring empty values', () => {
+            expect(cn(['p-4', 'm-2'], { 'font-bold': true, italic: false })).toBe('p-4 m-2 font-bold');
+            expect(cn()).toBe('');
+            expect(cn(null, undefined, false, '')).toBe('');
+        });
+
+        it('should let later spacing utilities win over earlier ones', () => {
+            expect(cn('px-2 py-1', 'px-4')).toBe('py-1 px-4');
+        });
     });
 
     describe('parseLocation()', () => {
@@ -53,6 +63,25 @@ describe('utils', () => {
             const input = JSON.stringify({ wrongKey: 'value' });
             // It fails the 'display' in parsed check so it falls back to parsing string
             expect(parseLocation(input)).toBe(input);
+        });
+
+        it('should return JSON scalars and arrays as the original string', () => {
+            expect(parseLocation('42')).toBe('42');
+            expect(parseLocation('"Toronto"')).toBe('"Toronto"');
+            expect(parseLocation('null')).toBe('null');
+            expect(parseLocation('[1,2]')).toBe('[1,2]');
+        });
+
+        it('should parse location JSON even with extra fields', () => {
+            const input = JSON.stringify({
+                display: 'Toronto, ON',
+                city: 'Toronto',
+                country: 'CA',
+                extra: 'ignored-by-callers',
+            });
+            const result = parseLocation(input) as LocationData;
+            expect(result.display).toBe('Toronto, ON');
+            expect(result.city).toBe('Toronto');
         });
     });
 });

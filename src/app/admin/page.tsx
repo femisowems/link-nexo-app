@@ -122,7 +122,7 @@ function CreateProfile({ userId }: { userId: string }) {
                         </div>
                         <p className="text-[11px] text-muted-foreground px-1 mt-1 font-medium flex items-center gap-1">
                             <AlertCircle className="w-3 h-3" />
-                            link-nexo.com/<span className="text-foreground font-semibold">handle</span>
+                            link-nexo-app.vercel.app/<span className="text-foreground font-semibold">handle</span>
                         </p>
                     </div>
 

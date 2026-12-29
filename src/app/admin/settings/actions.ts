@@ -9,6 +9,7 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { RATE_LIMITS, checkRateLimit, rateLimitMessage } from "@/lib/rate-limit";
 import { validateAvatarUrl } from "@/lib/avatar";
+import { ownsProfile } from "@/lib/ownership";
 
 // ─── Update Email ──────────────────────────────────────────────────────────────
 
@@ -105,7 +106,7 @@ export async function updateProfileInfo(
 
     // Verify ownership
     const profile = await db.query.profiles.findFirst({ where: eq(profiles.id, profileId) });
-    if (!profile || profile.userId !== session.user.id) return { error: "Unauthorized." };
+    if (!ownsProfile(session.user.id, profile)) return { error: "Unauthorized." };
 
     const parsed = UpdateProfileInfoSchema.safeParse(data);
     if (!parsed.success) return { error: parsed.error.issues[0].message };
