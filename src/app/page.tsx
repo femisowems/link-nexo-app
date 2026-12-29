@@ -1,10 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Menu, Globe2, Link as LinkIcon, Smartphone, BarChart3, Palette, Github, Twitter, Youtube, Twitch, Figma, Framer, Code2, Terminal, Cpu, Box } from "lucide-react";
+import { Menu, Globe2, Link as LinkIcon, Smartphone, CalendarClock, Layers, Palette } from "lucide-react";
 
 export default function Home() {
     return (
@@ -14,19 +13,20 @@ export default function Home() {
                 <div className="flex items-center gap-6">
                     <Link href="/" className="font-bold text-2xl tracking-tighter flex items-center gap-2">
                         <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Link-Nexo</span>
+                        <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-violet-700">Beta</span>
                     </Link>
                     <div className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 hover:text-slate-900">
                         <Link href="#features" className="hover:text-blue-600 transition-colors">Features</Link>
                         <Link href="#themes" className="hover:text-blue-600 transition-colors">Themes</Link>
-                        <Link href="#analytics" className="hover:text-blue-600 transition-colors">Analytics</Link>
+                        <Link href="#faq" className="hover:text-blue-600 transition-colors">FAQ</Link>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
                     <Link href="/login" className="hidden md:block py-2.5 px-6 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold transition-colors text-slate-700">
                         Log in
                     </Link>
-                    <Link href="/login" className="py-2.5 px-6 bg-blue-600 text-white hover:bg-blue-700 rounded-full text-sm font-semibold transition-colors shadow-md">
-                        Sign up free
+                    <Link href="/signup" className="py-2.5 px-6 bg-blue-600 text-white hover:bg-blue-700 rounded-full text-sm font-semibold transition-colors shadow-md">
+                        Create account
                     </Link>
                     <button className="md:hidden text-slate-800">
                         <Menu className="h-6 w-6" />
@@ -47,24 +47,20 @@ export default function Home() {
                         className="space-y-8"
                     >
                         <h1 className="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight text-white mt-10">
-                            Your Digital Identity, <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Unified & Built for You.</span>
+                            One calm page for <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">all your links.</span>
                         </h1>
                         <p className="text-xl md:text-2xl text-slate-300 font-medium">
-                            Join thousands using Link-Nexo. The modern, open-source link-in-bio app empowering creators with inline editing, unlimited customizable links, and complete privacy control.
+                            Link-Nexo is a link-in-bio app in beta. Claim a handle, add your links and socials, style the page, and share it anywhere — including with a QR code.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 max-w-xl">
-                            <div className="flex-1 bg-white/10 backdrop-blur-[2px] flex items-center px-4 rounded-full border border-white/20 focus-within:ring-2 focus-within:ring-blue-500 overflow-hidden shadow-2xl">
-                                <span className="text-slate-300 font-medium whitespace-nowrap">link-nexo.io/</span>
-                                <input
-                                    type="text"
-                                    placeholder="yourname"
-                                    className="w-full py-5 px-2 bg-transparent text-white outline-none font-medium placeholder:text-slate-400"
-                                />
-                            </div>
-                            <button className="py-5 px-8 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-lg whitespace-nowrap transition-colors shadow-lg">
-                                Claim your link
-                            </button>
+                            <Link href="/signup" className="py-5 px-8 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-lg whitespace-nowrap transition-colors shadow-lg text-center">
+                                Create your account
+                            </Link>
+                            <Link href="#features" className="py-5 px-8 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full font-bold text-lg whitespace-nowrap transition-colors text-center">
+                                See what it does
+                            </Link>
                         </div>
+                        <p className="text-sm text-slate-400">Live at link-nexo-app.vercel.app — your profile lives at your own handle there.</p>
                     </motion.div>
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
@@ -99,40 +95,6 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Trusted By Section */}
-            <section className="py-12 bg-white text-center border-y border-slate-100 overflow-hidden">
-                <h2 className="text-xl font-bold mb-8 text-slate-800">Trusted by developers, creators, and modern brands</h2>
-                <div className="flex justify-center gap-4 px-4 overflow-hidden mask-image-linear-gradient max-w-7xl mx-auto cursor-default">
-                    <div className="flex space-x-6 animate-scroll whitespace-nowrap select-none">
-                        {[...Array(2)].map((_, arrayIndex) => (
-                            <div key={arrayIndex} className="flex space-x-6 items-center flex-nowrap pr-6">
-                                {[
-                                    { Icon: Github, color: "text-slate-800", delay: 0 },
-                                    { Icon: Twitter, color: "text-blue-400", delay: 0.1 },
-                                    { Icon: Youtube, color: "text-red-500", delay: 0.2 },
-                                    { Icon: Box, color: "text-indigo-500", delay: 0.3 },
-                                    { Icon: Figma, color: "text-pink-500", delay: 0.4 },
-                                    { Icon: Framer, color: "text-blue-500", delay: 0.5 },
-                                    { Icon: Terminal, color: "text-green-500", delay: 0.6 },
-                                    { Icon: Twitch, color: "text-purple-500", delay: 0.7 },
-                                    { Icon: Cpu, color: "text-slate-600", delay: 0.8 },
-                                    { Icon: Code2, color: "text-blue-600", delay: 0.9 }
-                                ].map((item, i) => (
-                                    <motion.div
-                                        key={i}
-                                        animate={{ y: [0, -8, 0] }}
-                                        transition={{ duration: 3, repeat: Infinity, delay: item.delay, ease: "easeInOut" }}
-                                        className="w-16 h-16 rounded-2xl bg-white flex-shrink-0 flex items-center justify-center overflow-hidden border border-slate-100 shadow-sm hover:scale-110 hover:shadow-md transition-all"
-                                    >
-                                        <item.Icon className={`w-8 h-8 ${item.color}`} />
-                                    </motion.div>
-                                ))}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {/* Essential Tools Grid */}
             <section id="features" className="py-24 bg-slate-50 px-6">
                 <div className="max-w-6xl mx-auto text-center">
@@ -143,90 +105,30 @@ export default function Home() {
                                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-transparent"></div>
                                 <Palette className="w-16 h-16 text-blue-400 relative z-10" />
                             </div>
-                            <h3 className="text-2xl font-bold mb-2 z-10">Fully customizable themes with intuitive WYSIWYG inline editing.</h3>
+                            <h3 className="text-2xl font-bold mb-2 z-10">Themes and appearance you can preview as you edit.</h3>
                         </motion.div>
                         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} viewport={{ once: true }} className="bg-slate-900 text-white p-8 rounded-[2rem] min-h-[400px] flex flex-col justify-end relative overflow-hidden group shadow-xl">
                             <div className="absolute top-8 left-8 right-8 h-48 bg-slate-800 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-500 overflow-hidden">
                                 <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/20 to-transparent"></div>
-                                <BarChart3 className="w-16 h-16 text-indigo-400 relative z-10" />
+                                <CalendarClock className="w-16 h-16 text-indigo-400 relative z-10" />
                             </div>
-                            <h3 className="text-2xl font-bold mb-2 z-10">Highlight featured content effortlessly, and view analytics directly.</h3>
+                            <h3 className="text-2xl font-bold mb-2 z-10">Add, reorder, hide, and schedule links from one dashboard.</h3>
                         </motion.div>
                         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} viewport={{ once: true }} className="bg-slate-900 text-white p-8 rounded-[2rem] min-h-[400px] flex flex-col justify-end relative overflow-hidden group shadow-xl">
                             <div className="absolute top-8 left-8 right-8 h-48 bg-slate-800 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-500 overflow-hidden">
                                 <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/20 to-transparent"></div>
-                                <Globe2 className="w-16 h-16 text-violet-400 relative z-10" />
+                                <Layers className="w-16 h-16 text-violet-400 relative z-10" />
                             </div>
-                            <h3 className="text-2xl font-bold mb-2 z-10">Open source and private. Complete control over your audience data.</h3>
+                            <h3 className="text-2xl font-bold mb-2 z-10">Multiple profiles from one account, plus QR code sharing.</h3>
                         </motion.div>
                     </div>
                 </div>
             </section>
 
-            {/* Testimonial Section */}
-            <section className="py-24 bg-blue-50 px-6 text-center border-y border-blue-100">
-                <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="max-w-4xl mx-auto space-y-8 flex flex-col items-center">
-                    <h2 className="text-4xl md:text-5xl font-extrabold max-w-2xl leading-[1.1] tracking-tight text-slate-900 text-balance">"The perfect companion for showcasing my open-source work."</h2>
-                    <div className="w-full max-w-xl h-[300px] bg-slate-900 rounded-[3rem] overflow-hidden relative mt-8 mb-8 shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&q=80" alt="Developer setup" className="w-full h-full object-cover opacity-60" />
-                    </div>
-                    <p className="text-xl md:text-2xl font-bold max-w-3xl px-4 text-slate-800">
-                        "Deploying Link-Nexo allowed me to share my GitHub repos, tech blogs, and social links with absolute control and zero ads."
-                    </p>
-                    <p className="font-bold text-lg mt-8 text-slate-900">Alex Coder<br /><span className="font-normal text-slate-600">Full Stack Developer</span></p>
-                </motion.div>
-            </section>
-
             {/* Setup Alternating Sections Wrapper */}
             <div className="flex flex-col">
-                {/* Feature Block 1 - Analytics */}
-                <section className="py-24 bg-white px-6 border-b border-slate-100">
-                    <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-                            className="bg-blue-600 rounded-[2rem] aspect-square flex items-center justify-center p-8 w-full max-w-md mx-auto relative overflow-hidden shadow-2xl"
-                        >
-                            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
-                            <motion.div
-                                initial={{ y: 50, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }}
-                                className="w-full h-3/4 bg-slate-900 rounded-2xl relative overflow-hidden shadow-2xl border border-slate-700 p-6 flex flex-col gap-4"
-                            >
-                                <div className="flex justify-between items-center mb-4">
-                                    <div className="w-24 h-4 bg-slate-700 rounded-full"></div>
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center"><BarChart3 size={16} /></div>
-                                </div>
-                                <div className="flex gap-4 h-24">
-                                    <div className="flex-1 bg-slate-800 rounded-xl border border-slate-700 p-3 flex flex-col justify-end">
-                                        <motion.div initial={{ height: 0 }} whileInView={{ height: "60%" }} viewport={{ once: true }} transition={{ delay: 0.6, duration: 1 }} className="w-full bg-blue-500 rounded-t-md"></motion.div>
-                                    </div>
-                                    <div className="flex-1 bg-slate-800 rounded-xl border border-slate-700 p-3 flex flex-col justify-end">
-                                        <motion.div initial={{ height: 0 }} whileInView={{ height: "80%" }} viewport={{ once: true }} transition={{ delay: 0.7, duration: 1 }} className="w-full bg-indigo-500 rounded-t-md"></motion.div>
-                                    </div>
-                                    <div className="flex-1 bg-slate-800 rounded-xl border border-slate-700 p-3 flex flex-col justify-end">
-                                        <motion.div initial={{ height: 0 }} whileInView={{ height: "40%" }} viewport={{ once: true }} transition={{ delay: 0.8, duration: 1 }} className="w-full bg-blue-400 rounded-t-md"></motion.div>
-                                    </div>
-                                </div>
-                                <div className="bg-slate-800 rounded-xl h-12 w-full mt-auto border border-slate-700 flex items-center px-4">
-                                    <div className="w-full h-2 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
-                                </div>
-                            </motion.div>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-                            className="space-y-6"
-                        >
-                            <div className="inline-flex items-center rounded-full border border-blue-200 px-3 py-1 text-sm font-medium text-blue-600 bg-blue-50">Insights</div>
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-slate-900">Understand your audience deeply.</h2>
-                            <p className="text-xl font-medium text-slate-600">Stop guessing. Get real-time privacy-centric analytics on clicks, views, and engagement patterns to optimize your digital presence.</p>
-                            <Link href="/analytics" className="inline-flex items-center py-4 px-8 bg-slate-900 text-white rounded-full font-bold text-lg transition-colors hover:bg-slate-800 group">
-                                Explore Analytics <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </Link>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* Feature Block 2 - Themes */}
-                <section className="py-24 bg-indigo-950 text-white px-6 relative overflow-hidden">
+                {/* Feature Block - Themes */}
+                <section id="themes" className="py-24 bg-indigo-950 text-white px-6 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-purple-600/20 blur-[150px] rounded-full pointer-events-none" />
 
                     <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
@@ -235,10 +137,10 @@ export default function Home() {
                             className="space-y-6 order-2 md:order-1"
                         >
                             <div className="inline-flex items-center rounded-full border border-purple-500/30 px-3 py-1 text-sm font-medium text-purple-300 bg-purple-500/10">Personalization</div>
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">Pixel-perfect themes. Zero code required.</h2>
-                            <p className="text-xl font-medium text-indigo-200">Express yourself with fully customizable themes. Adjust colors, fonts, button styles, and responsive backgrounds to match your brand exactly.</p>
-                            <Link href="/themes" className="inline-flex items-center py-4 px-8 bg-white text-indigo-950 rounded-full font-bold text-lg transition-colors hover:bg-gray-100 group">
-                                View Theme Engine <Palette className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">Themes that feel like you.</h2>
+                            <p className="text-xl font-medium text-indigo-200">Choose a theme, accent colour, font style, and link style, and preview the result as you edit.</p>
+                            <Link href="/signup" className="inline-flex items-center py-4 px-8 bg-white text-indigo-950 rounded-full font-bold text-lg transition-colors hover:bg-gray-100 group">
+                                Create your account <Palette className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
                             </Link>
                         </motion.div>
                         <motion.div
@@ -282,95 +184,22 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* Feature Block 3 - Integration */}
-                <section className="py-24 bg-violet-50 text-slate-900 px-6 border-y border-violet-100">
-                    <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-                            className="bg-white rounded-[2rem] aspect-square flex items-center justify-center p-8 w-full max-w-md mx-auto relative overflow-hidden shadow-xl border border-violet-100"
-                        >
-                            <div className="relative w-full h-full flex items-center justify-center">
-                                <div className="absolute w-64 h-64 border border-violet-200 rounded-full animate-[spin_20s_linear_infinite]" />
-                                <div className="absolute w-48 h-48 border border-dashed border-violet-300 rounded-full animate-[spin_15s_linear_infinite_reverse]" />
-
-                                <div className="w-24 h-24 bg-white rounded-2xl shadow-xl flex items-center justify-center border-2 border-violet-500 z-10 relative overflow-hidden">
-                                    <img src="/avatar.png" alt="Avatar" className="w-full h-full object-cover" />
-                                    <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} className="absolute -top-12 w-10 h-10 bg-[#1DA1F2] rounded-full shadow-lg flex items-center justify-center text-white"><Globe2 size={16} /></motion.div>
-                                    <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 0.5 }} className="absolute -bottom-12 -left-10 w-10 h-10 bg-[#E1306C] rounded-full shadow-lg flex items-center justify-center text-white"><Smartphone size={16} /></motion.div>
-                                    <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 1 }} className="absolute -bottom-12 -right-10 w-10 h-10 bg-[#FF0000] rounded-full shadow-lg flex items-center justify-center text-white"><LinkIcon size={16} /></motion.div>
-                                </div>
-                            </div>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-                            className="space-y-6"
-                        >
-                            <div className="inline-flex items-center rounded-full border border-violet-200 px-3 py-1 text-sm font-medium text-violet-600 bg-violet-100">Integrations</div>
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">Connect your entire ecosystem.</h2>
-                            <p className="text-xl font-medium text-slate-600">Embed YouTube videos, fetch latest tweets, display Shopify products, or collect newsletter signups right on your page without anyone leaving.</p>
-                            <Link href="/integrations" className="inline-flex items-center py-4 px-8 bg-violet-600 text-white rounded-full font-bold text-lg transition-colors hover:bg-violet-700">
-                                See Integrations
-                            </Link>
-                        </motion.div>
-                    </div>
-                </section>
             </div>
 
-            {/* Content Block 4 - Developers/API */}
-            <section className="py-24 bg-slate-900 text-white px-6">
-                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-                        className="space-y-6 order-2 md:order-1"
-                    >
-                        <div className="inline-flex items-center rounded-full border border-slate-700 px-3 py-1 text-sm font-medium text-slate-300 bg-slate-800">Developers</div>
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">Built for scale. Open by default.</h2>
-                        <p className="text-xl font-medium text-slate-400">Self-host on your own infrastructure or use our edge network. Access full REST APIs, webhooks, and headless CMS capabilities to build custom experiences.</p>
-                        <Link href="/docs" className="inline-flex items-center py-4 px-8 bg-blue-600 text-white rounded-full font-bold text-lg transition-colors hover:bg-blue-500">
-                            Read the Docs
-                        </Link>
-                    </motion.div>
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-                        className="w-full order-1 md:order-2 bg-slate-950 rounded-[2rem] p-6 shadow-2xl border border-slate-800 overflow-hidden relative group"
-                    >
-                        {/* Fake Code Editor */}
-                        <div className="flex gap-2 mb-4 px-2">
-                            <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                        </div>
-                        <div className="font-mono text-sm sm:text-base text-slate-300 space-y-2 overflow-x-auto pb-4">
-                            <p><span className="text-purple-400">import</span> {'{'} LinkNexo {'}'} <span className="text-purple-400">from</span> <span className="text-emerald-400">'@link-nexo/sdk'</span>;</p>
-                            <br />
-                            <p><span className="text-purple-400">const</span> client = <span className="text-purple-400">new</span> <span className="text-blue-400">LinkNexo</span>({'{'}</p>
-                            <p className="pl-4">apiKey: process.env.<span className="text-blue-300">NEXO_KEY</span>,</p>
-                            <p className="pl-4">environment: <span className="text-emerald-400">'production'</span></p>
-                            <p>{'}'});</p>
-                            <br />
-                            <p><span className="text-purple-400">export async function</span> <span className="text-blue-400">getProfile</span>(username) {'{'}</p>
-                            <p className="pl-4"><span className="text-purple-400">const</span> profile = <span className="text-purple-400">await</span> client.users.<span className="text-blue-400">fetch</span>(username);</p>
-                            <p className="pl-4"><span className="text-purple-400">return</span> profile.links;</p>
-                            <p>{'}'}</p>
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent pointer-events-none group-hover:opacity-0 transition-opacity"></div>
-                    </motion.div>
-                </div>
-            </section>
             {/* Users Grid Section */}
             <section className="py-24 bg-white px-6">
                 <div className="max-w-6xl mx-auto text-center space-y-16">
                     <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 text-balance">
-                        Link-Nexo is for creators, developers, and forward-thinking brands.
+                        One page, whatever you are sharing.
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                         {[
-                            { name: "John Doe", title: "Open Source Developer", bio: "Showcasing my GitHub repos and latest tech blogs.", color: "from-blue-400 to-indigo-500" },
-                            { name: "Jane Smith", title: "Product Designer", bio: "Book a consultation and view my Figma templates.", color: "from-pink-400 to-rose-500" },
-                            { name: "Alex Jones", title: "Indie Hacker", bio: "Follow my startup journey and MRR updates.", color: "from-emerald-400 to-teal-500" },
-                            { name: "Sarah Lee", title: "Tech Content Creator", bio: "Links to my YouTube gear and coding courses.", color: "from-orange-400 to-red-500" },
-                            { name: "Mike Ray", title: "Cloud Consultant", bio: "Schedule a 1:1 architecture review call.", color: "from-purple-400 to-violet-500" },
-                            { name: "Local DevShop", title: "Agency", bio: "View our portfolio and hire us for your next Next.js app.", color: "from-slate-600 to-slate-800" }
+                            { name: "Creators", title: "Links and socials together", bio: "Put your latest work, channels, and profiles behind one address.", color: "from-blue-400 to-indigo-500" },
+                            { name: "Developers", title: "Projects in one place", bio: "Share your portfolio, repositories, and writing from a single handle.", color: "from-violet-400 to-purple-500" },
+                            { name: "Freelancers", title: "Easy to hand over", bio: "Share a QR code in person, or drop your profile link in any bio.", color: "from-emerald-400 to-teal-500" },
+                            { name: "Students", title: "Simple to keep current", bio: "Add, reorder, hide, or schedule links as your projects change.", color: "from-orange-400 to-red-500" },
+                            { name: "Teams", title: "More than one profile", bio: "Run multiple profiles from one account and switch between them.", color: "from-purple-400 to-violet-500" },
+                            { name: "Everyone else", title: "Calm and tidy", bio: "One page for the links you actually want people to find.", color: "from-slate-600 to-slate-800" }
                         ].map((user, i) => (
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
@@ -378,7 +207,7 @@ export default function Home() {
                                 className="bg-slate-50 border border-slate-100 rounded-[2rem] p-8 hover:shadow-xl transition-all flex flex-col items-center text-center group"
                             >
                                 <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${user.color} mb-4 flex items-center justify-center border-4 border-white shadow-md group-hover:scale-110 transition-transform`}>
-                                    <img src={`https://i.pravatar.cc/150?u=${i + 20}`} alt={user.name} className="w-full h-full object-cover rounded-full mix-blend-overlay opacity-80" />
+                                    <span className="text-2xl font-bold text-white">{user.name[0]}</span>
                                 </div>
                                 <h3 className="font-bold text-xl text-slate-900">{user.name}</h3>
                                 <p className="text-blue-600 font-medium mb-4">{user.title}</p>
@@ -386,8 +215,8 @@ export default function Home() {
                             </motion.div>
                         ))}
                     </div>
-                    <Link href="/login" className="inline-flex py-4 px-10 bg-slate-900 text-white rounded-full font-bold text-lg hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20">
-                        Claim your free link
+                    <Link href="/signup" className="inline-flex py-4 px-10 bg-slate-900 text-white rounded-full font-bold text-lg hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20">
+                        Claim your handle
                     </Link>
                 </div>
             </section>
@@ -401,12 +230,12 @@ export default function Home() {
                             <div className="absolute top-8 left-8 w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl">1</div>
                             <h3 className="text-xl font-bold mb-4 text-slate-900">Claim</h3>
                             <p className="text-slate-600 font-medium leading-relaxed mb-8 h-16">
-                                Sign up securely and claim your unique digital namespace.
+                                Create an account and claim the handle you want.
                             </p>
                             <div className="w-full h-32 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden relative">
                                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
                                 <div className="bg-white rounded-lg shadow-sm p-3 px-5 border text-sm font-bold text-slate-600 flex items-center gap-2 z-10">
-                                    <Globe2 className="w-4 h-4 text-slate-400" /> link-nexo.io/you
+                                    <Globe2 className="w-4 h-4 text-slate-400" /> link-nexo-app.vercel.app/you
                                 </div>
                             </div>
                         </motion.div>
@@ -415,7 +244,7 @@ export default function Home() {
                             <div className="absolute top-8 left-8 w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl">2</div>
                             <h3 className="text-xl font-bold mb-4 text-slate-900">Customize</h3>
                             <p className="text-slate-600 font-medium leading-relaxed mb-8 h-16">
-                                Add your links and select a theme that matches your brand perfectly.
+                                Add links and socials, reorder them, and pick a theme.
                             </p>
                             <div className="w-full h-32 bg-slate-50 rounded-xl border border-slate-200 flex gap-3 items-end justify-center pb-4 px-4 overflow-hidden relative">
                                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -429,7 +258,7 @@ export default function Home() {
                             <div className="absolute top-8 left-8 w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl">3</div>
                             <h3 className="text-xl font-bold mb-4 text-slate-900">Share</h3>
                             <p className="text-slate-600 font-medium leading-relaxed mb-8 h-16">
-                                Share your URL anywhere and let your unified presence do the work.
+                                Share your profile address anywhere, or hand over its QR code.
                             </p>
                             <div className="w-full h-32 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-center gap-4 overflow-hidden relative">
                                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -442,24 +271,24 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Free Today CTA */}
+            {/* Beta CTA */}
             <section className="py-24 bg-blue-600 text-white px-6 text-center">
-                <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8">Get started for free today.</h2>
-                <Link href="/login" className="inline-flex py-4 px-10 bg-white text-blue-600 hover:bg-slate-50 rounded-full font-bold text-xl transition-colors shadow-xl">
-                    Create your Link-Nexo
+                <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8">Try the beta today.</h2>
+                <Link href="/signup" className="inline-flex py-4 px-10 bg-white text-blue-600 hover:bg-slate-50 rounded-full font-bold text-xl transition-colors shadow-xl">
+                    Create your account
                 </Link>
             </section>
 
             {/* FAQ Section */}
-            <section className="py-32 bg-white px-6">
+            <section id="faq" className="py-32 bg-white px-6">
                 <div className="max-w-3xl mx-auto space-y-12">
                     <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-16 text-slate-900">Frequently Asked Questions</h2>
                     <div className="space-y-6">
                         {[
-                            { q: "Is Link-Nexo really free?", a: "Yes. Our core features are completely free to use and open source. We offer a Pro tier for advanced analytics, premium templates, and custom domain support." },
-                            { q: "Can I self-host Link-Nexo?", a: "Absolutely. Link-Nexo is open-source. You can clone the repository from GitHub and deploy it to your own infrastructure (Vercel, AWS, Render) retaining 100% control over your data." },
-                            { q: "How do I add my custom domain?", a: "Pro users can easily map their own domains (e.g., links.mybrand.com) via our dashboard by adding a simple CNAME record to their DNS settings." },
-                            { q: "Is my data private?", a: "Yes. Unlike other platforms, we don't injecting third-party trackers or ads into your profile. Your audience's privacy is respected." }
+                            { q: "What is Link-Nexo?", a: "Link-Nexo is a link-in-bio app in beta. You claim a handle, add your links and socials, choose how the page looks, and share one address everywhere." },
+                            { q: "What can I do with it today?", a: "Create one or more profiles, add and reorder links, schedule links, add socials, customise themes and appearance, share with a QR code, and adjust accessibility settings." },
+                            { q: "What is not built yet?", a: "Roadmap — not built yet: analytics, newsletter and lead capture, email sequences, custom domains, and embeds and integrations. They are planned directions, not part of the beta today." },
+                            { q: "Who makes Link-Nexo?", a: "Link-Nexo is built by StarterDev. It is a beta product, so expect it to keep changing as it is refined." }
                         ].map((faq, i) => (
                             <details key={i} className="group border border-slate-200 rounded-2xl p-6 bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
                                 <summary className="flex justify-between items-center font-bold text-xl text-slate-800 list-none">
@@ -484,13 +313,13 @@ export default function Home() {
 
                 <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
                     <h2 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] max-w-3xl">
-                        Claim your corner of the internet today
+                        Claim your handle today
                     </h2>
                     <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                        <Link href="/login" className="py-4 px-10 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-xl transition-colors shadow-[0_0_30px_rgba(37,99,235,0.3)]">
-                            Get Started
+                        <Link href="/signup" className="py-4 px-10 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-xl transition-colors shadow-[0_0_30px_rgba(37,99,235,0.3)]">
+                            Create your account
                         </Link>
-                        <a href="https://github.com" target="_blank" rel="noreferrer" className="py-4 px-10 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full font-bold text-xl transition-colors backdrop-blur-sm">
+                        <a href="https://github.com/femisowems/link-nexo-app" target="_blank" rel="noreferrer" className="py-4 px-10 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full font-bold text-xl transition-colors backdrop-blur-sm">
                             View GitHub
                         </a>
                     </div>
@@ -504,50 +333,44 @@ export default function Home() {
                         <Link href="/" className="font-bold text-2xl tracking-tighter flex items-center gap-2 mb-4">
                             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Link-Nexo</span>
                         </Link>
-                        <p className="text-slate-500 max-w-xs text-base">The modern, open-source solution for showcasing your digital presence securely and beautifully.</p>
+                        <p className="text-slate-500 max-w-xs text-base">A link-in-bio app in beta, built by StarterDev. One calm page for all your links.</p>
                         <div className="flex gap-4 pt-4">
                             <Link href="/login" className="py-2.5 px-6 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-full font-bold transition-colors">Log in</Link>
-                            <Link href="/login" className="py-2.5 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold transition-colors">Sign up</Link>
+                            <Link href="/signup" className="py-2.5 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold transition-colors">Create account</Link>
                         </div>
                     </div>
 
                     <div className="space-y-4">
                         <h4 className="font-bold text-lg text-slate-900">Product</h4>
                         <ul className="space-y-3 text-slate-600 font-medium">
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Features</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Themes</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Integrations</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Pricing</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Changelog</Link></li>
+                            <li><Link href="#features" className="hover:text-blue-600 transition-colors">Features</Link></li>
+                            <li><Link href="#themes" className="hover:text-blue-600 transition-colors">Themes</Link></li>
+                            <li><Link href="#faq" className="hover:text-blue-600 transition-colors">FAQ</Link></li>
                         </ul>
                     </div>
 
                     <div className="space-y-4">
                         <h4 className="font-bold text-lg text-slate-900">Resources</h4>
                         <ul className="space-y-3 text-slate-600 font-medium">
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Documentation</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">GitHub Repository</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Community Discord</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Blog</Link></li>
+                            <li><a href="https://github.com/femisowems/link-nexo-app" target="_blank" rel="noreferrer" className="hover:text-blue-600 transition-colors">GitHub repository</a></li>
                         </ul>
                     </div>
 
                     <div className="space-y-4">
-                        <h4 className="font-bold text-lg text-slate-900">Legal</h4>
+                        <h4 className="font-bold text-lg text-slate-900">Account</h4>
                         <ul className="space-y-3 text-slate-600 font-medium">
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Privacy Policy</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Terms of Service</Link></li>
-                            <li><Link href="#" className="hover:text-blue-600 transition-colors">Cookie Policy</Link></li>
+                            <li><Link href="/login" className="hover:text-blue-600 transition-colors">Log in</Link></li>
+                            <li><Link href="/signup" className="hover:text-blue-600 transition-colors">Create account</Link></li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 font-medium">
-                    <p>&copy; {new Date().getFullYear()} Link-Nexo. MIT License.</p>
+                    <p>&copy; {new Date().getFullYear()} StarterDev. Link-Nexo (Beta) — MIT License.</p>
                     <div className="flex items-center gap-2">
                         <span>Built with</span>
                         <span className="text-red-500">❤️</span>
-                        <span>and Next.js</span>
+                        <span>by StarterDev</span>
                     </div>
                 </div>
             </footer>

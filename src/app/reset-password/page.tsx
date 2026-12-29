@@ -54,7 +54,8 @@ function ResetPasswordForm() {
                     <div className="auth-logo">
                         <Link2 size={22} strokeWidth={2.5} />
                     </div>
-                    <span className="auth-logo-name">Link Nexo</span>
+                    <span className="auth-logo-name">Link-Nexo</span>
+                    <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-violet-700">Beta</span>
                 </Link>
 
                 {success ? (

@@ -3,7 +3,7 @@
 import { SettingsSectionCard, SettingsRow, SettingsDivider } from "@/components/settings/SettingsSectionCard";
 import { SettingsToggle } from "@/components/settings/SettingsToggle";
 import { Settings } from "@/hooks/useSettingsStore";
-import { ExternalLink, Star, BarChart2 } from "lucide-react";
+import { ExternalLink, Tag } from "lucide-react";
 
 interface LinkBehaviorSectionProps {
     settings: Settings;
@@ -33,31 +33,15 @@ export function LinkBehaviorSection({ settings, updateSetting }: LinkBehaviorSec
             <SettingsDivider />
 
             <SettingsRow
-                label="Enable featured badges"
-                description="Show NEW, LIVE, and FEATURED badges on highlighted links."
+                label="Show NEW badges"
+                description="Show the NEW badge on links you have marked as new."
                 htmlFor="badges-toggle"
             >
                 <SettingsToggle
                     id="badges-toggle"
-                    checked={settings.enableFeaturedBadges}
-                    onChange={(val) => updateSetting("enableFeaturedBadges", val)}
-                    label="Enable featured badges"
-                    reduceMotion={settings.reduceMotion}
-                />
-            </SettingsRow>
-
-            <SettingsDivider />
-
-            <SettingsRow
-                label="Enable click analytics"
-                description="Track click counts per link. No third-party data is collected."
-                htmlFor="analytics-toggle"
-            >
-                <SettingsToggle
-                    id="analytics-toggle"
-                    checked={settings.enableClickAnalytics}
-                    onChange={(val) => updateSetting("enableClickAnalytics", val)}
-                    label="Enable click analytics"
+                    checked={settings.showNewBadges}
+                    onChange={(val) => updateSetting("showNewBadges", val)}
+                    label="Show NEW badges"
                     reduceMotion={settings.reduceMotion}
                 />
             </SettingsRow>
@@ -69,14 +53,9 @@ export function LinkBehaviorSection({ settings, updateSetting }: LinkBehaviorSec
                         <ExternalLink className="w-3 h-3" /> New Tab
                     </span>
                 )}
-                {settings.enableFeaturedBadges && (
+                {settings.showNewBadges && (
                     <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-violet-600 bg-violet-50 dark:bg-violet-950/40 dark:text-violet-400 px-2 py-1 rounded-full">
-                        <Star className="w-3 h-3" /> Badges
-                    </span>
-                )}
-                {settings.enableClickAnalytics && (
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-1 rounded-full">
-                        <BarChart2 className="w-3 h-3" /> Analytics
+                        <Tag className="w-3 h-3" /> Badges
                     </span>
                 )}
             </div>

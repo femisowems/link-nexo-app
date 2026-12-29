@@ -1,5 +1,5 @@
 "use client";
-import { ArrowDown, ArrowUp, LinkIcon, MapPin, Github, Linkedin, Youtube, Instagram, Mail, Globe, Star, Copy, QrCode, Share, ArrowLeft } from "lucide-react";
+import { ArrowDown, ArrowUp, LinkIcon, MapPin, Github, Linkedin, Youtube, Instagram, Mail, Globe, Copy, QrCode, Share, ArrowLeft } from "lucide-react";
 import { XBrandIcon } from "@/components/icons/XBrandIcon";
 import { useState, useEffect } from "react";
 import QRCode from "react-qr-code";
@@ -12,18 +12,11 @@ interface PageSliderLayoutProps {
 
 interface LayoutLink {
     id?: string;
-    variant?: string;
     title?: string;
     subtitle?: string;
     href?: string;
-    accent?: string;
     badge?: string;
     openInNewTab?: boolean;
-    image?: string;
-    price?: string;
-    originalPrice?: string;
-    rating?: string;
-    ctaLabel?: string;
 }
 
 interface LayoutSocial {
@@ -78,12 +71,9 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
         }
     };
 
-    // Separate items into categories based on LinkItem variants
-    // Map "featured" to highlight sections, and "primaryOffer" to dark sections.
-    // We'll also fall back gracefully.
-    const featuredCards = links?.filter((item: LayoutLink) => item.variant === "featured") || [];
-    const darkCards = links?.filter((item: LayoutLink) => item.variant === "primaryOffer") || [];
-    const mainLinks = links?.filter((item: LayoutLink) => item.variant === "default" || !item.variant) || [];
+    // All links render in one list, whatever legacy variant value may
+    // still be stored on the row.
+    const mainLinks: LayoutLink[] = links || [];
 
     return (
         <div className="fixed inset-0 h-screen w-full overflow-y-auto snap-y snap-mandatory bg-slate-50 scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] z-40">
@@ -126,7 +116,7 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
                 )}
 
                 <a
-                    href={featuredCards.length > 0 ? "#featured-0" : mainLinks.length > 0 ? "#links" : "#contact"}
+                    href={mainLinks.length > 0 ? "#links" : "#contact"}
                     aria-label="Scroll down"
                     className="animate-bounce p-3 rounded-full bg-white shadow-md text-slate-500 border border-slate-100 hover:text-blue-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
@@ -134,75 +124,7 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
                 </a>
             </section>
 
-            {/* 2. Featured Card Section */}
-            {featuredCards.map((item: LayoutLink, index: number) => {
-                let accent: string = item.accent || "#89023E";
-                if (!["#89023E", "#7FEFBD", "#000000"].includes(accent)) {
-                    accent = "#89023E";
-                }
-                const isDynamicHex = accent.startsWith("#");
-
-                const getAccentClasses = (c: string) => {
-                    switch (c) {
-                        case 'blue': return 'bg-blue-600 text-white';
-                        case 'violet': return 'bg-violet-600 text-white';
-                        case 'rose': return 'bg-rose-600 text-white';
-                        case 'amber': return 'bg-amber-500 text-slate-900';
-                        case 'emerald': return 'bg-emerald-600 text-white';
-                        case 'orange': return 'bg-orange-500 text-white';
-                        case 'slate':
-                        default: return 'bg-slate-900 text-white';
-                    }
-                };
-
-                const bgClass = !isDynamicHex
-                    ? getAccentClasses(accent)
-                    : (accent === '#7FEFBD' ? 'text-slate-900' : 'text-white');
-
-                // Adjust button text color so it matches the theme
-                const buttonTextClass = !isDynamicHex ? (
-                    accent === 'amber' ? 'text-amber-600' :
-                        accent === 'emerald' ? 'text-emerald-600' :
-                            accent === 'slate' ? 'text-slate-900' : 'text-orange-600'
-                ) : (
-                    accent === '#89023E' ? 'text-[#89023E]' :
-                        accent === '#7FEFBD' ? 'text-[#008f5d]' : // Darker green for button text legibility
-                            accent === '#000000' ? 'text-black' : 'text-slate-900'
-                );
-
-                return (
-                    <section
-                        key={`featured-${item.id || index}`}
-                        id={`featured-${index}`}
-                        className={`h-screen w-full snap-start flex flex-col items-center justify-center p-6 ${bgClass}`}
-                        style={isDynamicHex ? { backgroundColor: accent } : {}}
-                    >
-                        <div className="max-w-2xl w-full flex flex-col items-center text-center transform transition-transform hover:scale-105 duration-300">
-                            {item.badge && <span className="uppercase tracking-widest text-sm font-bold mb-4 opacity-80">{item.badge}</span>}
-                            {!item.badge && <span className="uppercase tracking-widest text-sm font-bold mb-4 opacity-80">Featured Video</span>}
-                            <h2 className="text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
-                                {item.title}
-                            </h2>
-                            {item.subtitle && <p className="text-xl mb-8 opacity-90">{item.subtitle}</p>}
-                            <a
-                                href={item.href}
-                                target={item.openInNewTab ? "_blank" : "_self"}
-                                rel="noopener noreferrer"
-                                className={`px-10 py-5 rounded-full font-bold text-xl shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:outline-none transition-transform hover:-translate-y-1 bg-white ${buttonTextClass}`}
-                            >
-                                {item.ctaLabel || "View Content"}
-                            </a>
-
-                            {/* Scroll Indication */}
-                            <a href={index < featuredCards.length - 1 ? `#featured-${index + 1}` : mainLinks.length > 0 ? "#links" : darkCards.length > 0 ? "#offer-0" : "#contact"} className="mt-16 opacity-60 hover:opacity-100 transition-opacity">
-                                <ArrowDown size={24} />
-                            </a>
-                        </div>
-                    </section>
-                )
-            })}
-
-            {/* 3. Main Links List Section */}
+            {/* 2. Main Links List Section */}
             {mainLinks.length > 0 && (
                 <section
                     id="links"
@@ -210,7 +132,7 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
                 >
                     <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
                     <div className="max-w-xl w-full flex flex-col items-center relative z-10 w-full overflow-y-auto max-h-screen py-20 px-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                        <h2 className="text-3xl font-bold mb-10 text-slate-900 border-b-2 border-slate-200 pb-2">Explore My Ecosystem</h2>
+                        <h2 className="text-3xl font-bold mb-10 text-slate-900 border-b-2 border-slate-200 pb-2">Links</h2>
                         <div className="flex flex-col gap-4 w-full pb-8">
                             {mainLinks.map((item: LayoutLink, index: number) => (
                                 <a
@@ -221,7 +143,7 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
                                     className="w-full bg-white px-8 py-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between group hover:shadow-md hover:border-blue-300 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-50 gap-4"
                                 >
                                     <div className="flex flex-col">
-                                        <span className="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition-colors">{item.title}</span>
+                                        <span className="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition-colors">{item.title}{item.badge === "NEW" && <span className="ml-2 align-middle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-blue-500 text-white">NEW</span>}</span>
                                         {item.subtitle && <span className="text-sm font-medium text-slate-500">{item.subtitle}</span>}
                                     </div>
                                     <span className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors shrink-0 self-end sm:self-auto">
@@ -230,12 +152,7 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
                                 </a>
                             ))}
                         </div>
-                        {(darkCards.length > 0) && (
-                            <a href="#offer-0" className="mt-4 text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded p-1 pb-10">
-                                Scroll for More <ArrowDown size={16} />
-                            </a>
-                        )}
-                        {darkCards.length === 0 && (
+                        {(
                             <a href="#contact" className="mt-4 text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded p-1 pb-10">
                                 Contact <ArrowDown size={16} />
                             </a>
@@ -244,80 +161,7 @@ export function PageSliderLayout({ profile }: PageSliderLayoutProps) {
                 </section>
             )}
 
-            {/* 4. Dark/Primary Offer Section */}
-            {darkCards.map((item: LayoutLink, index: number) => {
-                const accent = item.accent || "slate";
-                const isDynamicHex = accent.startsWith("#");
-
-                const getAccentClasses = (c: string) => {
-                    switch (c) {
-                        case 'blue': return 'bg-blue-600';
-                        case 'violet': return 'bg-violet-600';
-                        case 'rose': return 'bg-rose-600';
-                        case 'amber': return 'bg-amber-500';
-                        case 'emerald': return 'bg-emerald-600';
-                        case 'orange': return 'bg-orange-500';
-                        case 'slate':
-                        default: return 'bg-slate-900';
-                    }
-                };
-
-                const bgClass = !isDynamicHex ? getAccentClasses(accent) : '';
-
-                return (
-                    <section
-                        key={`offer-${item.id || index}`}
-                        id={`offer-${index}`}
-                        className={`h-screen w-full snap-start flex flex-col items-center justify-center p-6 text-white ${bgClass}`}
-                        style={isDynamicHex ? { backgroundColor: accent } : {}}
-                    >
-                        <div className="max-w-2xl w-full flex flex-col items-center text-center transform transition-transform hover:scale-105 duration-300">
-                            {item.badge && <span className="px-3 py-1 bg-white/20 rounded-full uppercase tracking-widest text-xs font-bold mb-6 backdrop-blur-sm">{item.badge}</span>}
-                            {!item.badge && <span className="px-3 py-1 bg-white/20 rounded-full uppercase tracking-widest text-xs font-bold mb-6 backdrop-blur-sm">Exclusive Offer</span>}
-
-                            <h2 className="text-4xl md:text-6xl font-extrabold mb-4 text-white leading-tight drop-shadow-sm">
-                                {item.title}
-                            </h2>
-
-                            {item.subtitle && <p className="text-xl mb-8 opacity-90">{item.subtitle}</p>}
-
-                            {/* Product Details Row */}
-                            {(item.price || item.rating) && (
-                                <div className="flex flex-wrap items-center justify-center gap-6 mb-10 bg-black/20 p-4 rounded-2xl backdrop-blur-md">
-                                    {item.price && (
-                                        <div className="flex items-baseline">
-                                            {item.originalPrice && <span className="text-xl text-white/50 line-through mr-3">{item.originalPrice}</span>}
-                                            <span className="text-4xl font-extrabold">{item.price}</span>
-                                        </div>
-                                    )}
-
-                                    {item.rating && (
-                                        <div className="flex items-center gap-1.5 bg-yellow-400 text-yellow-950 font-bold px-3 py-1.5 rounded-full text-sm">
-                                            <Star className="w-4 h-4 fill-current" />
-                                            {item.rating}
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-
-                            <a
-                                href={item.href}
-                                target={item.openInNewTab ? "_blank" : "_self"}
-                                rel="noopener noreferrer"
-                                className="px-10 py-5 rounded-full font-bold text-xl shadow-[0_0_30px_rgba(255,255,255,0.2)] focus:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:outline-none transition-all hover:-translate-y-1 bg-white text-slate-900 hover:bg-slate-50 hover:shadow-[0_0_40px_rgba(255,255,255,0.4)]"
-                            >
-                                {item.ctaLabel || "Get Access Now"}
-                            </a>
-
-                            <a href={index < darkCards.length - 1 ? `#offer-${index + 1}` : "#contact"} className="mt-16 text-white/50 hover:text-white transition-colors">
-                                <ArrowDown size={24} />
-                            </a>
-                        </div>
-                    </section>
-                )
-            })}
-
-            {/* 5. Contact Section */}
+            {/* 3. Contact Section */}
             <section id="contact" className="min-h-screen w-full snap-start flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 relative overflow-hidden to-slate-100 text-slate-900 border-t border-border/10">
                 {/* Decorative background elements */}
                 <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-100/50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>

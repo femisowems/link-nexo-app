@@ -26,8 +26,7 @@ export interface Settings {
 
     // Link Behavior
     openLinksInNewTab: boolean;
-    enableFeaturedBadges: boolean;
-    enableClickAnalytics: boolean;
+    showNewBadges: boolean;
 
     // Accessibility
     reduceMotion: boolean;
@@ -48,8 +47,7 @@ export const DEFAULT_SETTINGS: Settings = {
     linkStyle: "rounded",
 
     openLinksInNewTab: true,
-    enableFeaturedBadges: true,
-    enableClickAnalytics: false,
+    showNewBadges: true,
 
     reduceMotion: false,
     highContrastMode: false,
@@ -88,7 +86,14 @@ export function useSettingsStore(
             let parsed = { ...DEFAULT_SETTINGS };
 
             if (stored) {
-                parsed = { ...parsed, ...JSON.parse(stored) };
+                const storedSettings = JSON.parse(stored) as Record<string, unknown>;
+                // Migrate the renamed badge preference; drop retired keys.
+                if (typeof storedSettings.showNewBadges !== "boolean" && typeof storedSettings.enableFeaturedBadges === "boolean") {
+                    storedSettings.showNewBadges = storedSettings.enableFeaturedBadges;
+                }
+                delete storedSettings.enableFeaturedBadges;
+                delete storedSettings.enableClickAnalytics;
+                parsed = { ...parsed, ...storedSettings };
             }
 
             // Always let server-provided initial settings override local cache

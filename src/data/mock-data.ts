@@ -1,5 +1,7 @@
 import { AppConfig } from "@/types";
 
+// Sample data used to seed a brand-new profile so the editor is not empty.
+// These are placeholder links: new users are expected to edit or delete them.
 export const mockData: AppConfig = {
     profile: {
         sectionVisibility: {
@@ -17,53 +19,43 @@ export const mockData: AppConfig = {
     links: [
         {
             id: "1",
-            title: "Latest Course: Advanced React Patterns",
-            subtitle: "Master composition, hooks, and performance",
-            href: "https://example.com/course",
-            variant: "featured",
+            title: "Sample link: my latest project",
+            subtitle: "Sample link \u2014 edit or delete it",
+            href: "https://example.com/project",
             badge: "NEW",
             icon: "website",
-            analyticsEventName: "click_course_advanced_react",
             openInNewTab: true,
         },
         {
             id: "2",
-            title: "My Portfolio Website",
-            subtitle: "Check out my latest case studies",
+            title: "Sample link: my portfolio",
+            subtitle: "Sample link \u2014 edit or delete it",
             href: "https://example.com/portfolio",
-            variant: "default",
             icon: "website",
-            analyticsEventName: "click_portfolio",
             openInNewTab: true,
         },
         {
             id: "3",
-            title: "Subscribe to my Newsletter",
-            subtitle: "Weekly tips on frontend development",
-            href: "https://example.com/newsletter",
-            variant: "default",
+            title: "Sample link: my blog",
+            subtitle: "Sample link \u2014 edit or delete it",
+            href: "https://example.com/blog",
             icon: "email",
-            analyticsEventName: "click_newsletter",
             openInNewTab: true,
         },
         {
             id: "4",
-            title: "Book a 1:1 Mentorship Session",
-            subtitle: "Let's discuss your career and code together",
+            title: "Sample link: book a call",
+            subtitle: "Sample link \u2014 edit or delete it",
             href: "https://cal.com/",
-            variant: "default",
             icon: "calendar",
-            analyticsEventName: "click_mentorship",
             openInNewTab: true,
         },
         {
             id: "5",
-            title: "YouTube Channel",
-            subtitle: "Tutorials and Tech Talks",
+            title: "Sample link: my channel",
+            subtitle: "Sample link \u2014 edit or delete it",
             href: "https://youtube.com",
-            variant: "default",
             icon: "youtube",
-            analyticsEventName: "click_youtube",
             openInNewTab: true,
         },
     ],

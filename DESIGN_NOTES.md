@@ -1,32 +1,52 @@
 # Link-Nexo Design Notes
 
-## Core Philosophy
-Link-Nexo is built with a **Content-First** and **Mobile-First** approach. The goal is to reduce friction between the user and the content they want to access, while maintaining a premium aesthetic.
+## Core philosophy
+Link-Nexo is built with a **content-first** and **mobile-first** approach:
+reduce friction between a visitor and the links they came for, with a calm
+slate-and-violet look. The product is in beta, and the interface only
+presents features that exist today; planned work is labelled as roadmap.
 
-## Architecture Decisions
+## Architecture decisions
 
-### Framework & Styling
-- **Next.js App Router**: Chosen for server-side rendering (SEO) and performance. Initial load is critical for link-in-bio pages.
-- **TailwindCSS**: Used for utility-first styling. It allows for rapid iteration and ensures consistency via the theme configuration. Confirgured with `tailwindcss` v4 which uses standard CSS variables.
-- **CSS Variables**: Theme colors are defined in `globals.css` as standard variables, making it trivial to implement theming (dark mode, custom brand colors) without rebuilding the JS bundle.
+### Framework and styling
+- **Next.js App Router** (Next.js 16): server components handle data
+  fetching for public profiles (`/[handle]`); client components cover the
+  interactive dashboard.
+- **Tailwind CSS v4**: utility-first styling with theme colours defined as
+  CSS variables in `globals.css`, which makes light/dark themes and accent
+  colours straightforward.
+- **Settings store**: appearance, link-behaviour, and accessibility
+  preferences are kept in a small client store and persisted per profile.
 
-### Component Structure
-- **Atomic Design**: Components are split into logical units (`LinkCard`, `ProfileHeader`) to allow for independent testing and maintenance.
-- **Composition**: `LinkList` handles the layout and staggering logic, while `LinkCard` handles the individual interaction and presentation. This separation of concerns simplifies complex animations.
+### Component structure
+- **Atomic-ish components**: `LinkCard` renders and edits one link,
+  `LinkList` owns ordering and drag-and-drop, `ProfileHeader` and
+  `SocialRow` render the top of a profile.
+- **Every link is a normal link**: links render the same way in the
+  dashboard, on the public profile, and in website mode. There are no
+  special card types in the interface.
+- **Inline editing**: the dashboard edits titles, subtitles, and URLs in
+  place, so what you see is close to what visitors get.
 
-### Performance & Interactions
-- **Framer Motion**: Used for micro-interactions (hover lift, tap scale) and entrance animations.
-- **Optimization**:
-    - `layout` prop on `LinkCard` mapping ensures smooth reordering if data changes.
-    - `will-change` (handled by Framer Motion) optimizes GPU layer usage.
-- **Dynamic Imports**: Components are client-side only where interaction is needed (`"use client"` directive), keeping the server payload small.
+### Performance and interactions
+- **Framer Motion** for hover/tap micro-interactions and layout animation
+  while reordering.
+- **dnd-kit** for pointer, touch, and keyboard drag reorder of links and
+  socials.
 
-### Accessibility (A11y)
-- **Semantic HTML**: `<nav>`, `<ul>`, `<li>`, `<a>` tags are used for screen reader navigation.
-- **Focus Management**: `focus-visible` styles ensure keyboard users can navigate clearly.
-- **Reduced Motion**: Framer Motion's `layout` animations respect `prefers-reduced-motion` settings automatically or can be configured to disabled.
+### Accessibility
+- Semantic landmarks (`nav`, `ul`, `li`, links and buttons) for screen
+  readers.
+- `focus-visible` rings on interactive elements.
+- Settings for reduced motion, high contrast, and larger text.
 
-## Future Improvements
-- **CMS Integration**: Validating the `handle` against a database (PostgreSQL/Supabase).
-- **Real Analytics**: Replace `console.log` in `lib/analytics.ts` with Vercel Analytics or specialized tracking.
-- **Custom Themes**: Allow users to select font pairings and color palettes via a settings panel.
+## Roadmap (not built yet)
+- **Analytics**: click counts per link, presented honestly once measured.
+- **Newsletter / lead capture** and **email sequences**.
+- **Custom domains** for profile addresses.
+- **Embeds and integrations** on the profile page.
+
+## Sample data
+New profiles are seeded with labelled sample links (`src/data/mock-data.ts`)
+so the editor is not empty. Sample links say they are samples and point at
+example addresses; users edit or delete them.

@@ -83,7 +83,7 @@ function CreateProfile({ userId }: { userId: string }) {
                     if (mockData.links && mockData.links.length > 0) {
                         await Promise.all(mockData.links.map((link, index) =>
                             db.insert(links).values({
-                                profileId: newProfile.id, title: link.title, subtitle: link.subtitle, href: link.href, icon: link.icon || "website", variant: link.variant || "default", badge: link.badge, thumbnailUrl: link.thumbnailUrl, analyticsEventName: link.analyticsEventName, openInNewTab: link.openInNewTab ?? true, visible: true, order: index,
+                                profileId: newProfile.id, title: link.title, subtitle: link.subtitle, href: link.href, icon: link.icon || "website", badge: link.badge, openInNewTab: link.openInNewTab ?? true, visible: true, order: index,
                             })
                         ));
                     }
@@ -219,17 +219,7 @@ export default async function AdminPage({
         visible: l.visible ?? true,
         icon: (l.icon as "website" | "github" | "linkedin" | "twitter" | "youtube" | "instagram" | "email" | "calendar" | "custom") || undefined,
         order: l.order ?? 0,
-        variant: (l.variant as "featured" | "default" | "primaryOffer") || undefined,
         badge: l.badge || undefined,
-        layout: l.layout || undefined,
-        accent: l.accent || undefined,
-        template: (l.template as "elevated" | "minimal" | "banner" | "split") || undefined,
-        ctaLabel: l.ctaLabel || undefined,
-        price: l.price || undefined,
-        originalPrice: l.originalPrice || undefined,
-        rating: l.rating || undefined,
-        thumbnailUrl: l.thumbnailUrl || undefined,
-        analyticsEventName: l.analyticsEventName || undefined,
         openInNewTab: l.openInNewTab ?? undefined,
         startDate: l.startDate ? new Date(l.startDate) : null,
         endDate: l.endDate ? new Date(l.endDate) : null,
