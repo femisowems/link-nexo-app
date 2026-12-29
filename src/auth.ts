@@ -9,7 +9,7 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { RATE_LIMITS, checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureDemoUser } from "@/lib/demo-server";
-import { isDemoEmail, isDemoPassword } from "@/lib/demo";
+import { isDemoEmail, isDemoPassword } from "@/lib/demo-account";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
     adapter: DrizzleAdapter(db),
@@ -36,10 +36,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 );
                 if (!limit.allowed) return null;
 
-                // Shared admin demo: username/password are displayed on
-                // /login. A correct demo password signs in and resets
-                // the sample profile; a wrong one fails like any other
-                // login and resets nothing.
+                // Private admin demo: credentials live only in server
+                // env vars and are never shown publicly. A correct
+                // demo password signs in and resets the sample
+                // profile; a wrong one fails like any other login and
+                // resets nothing.
                 if (isDemoEmail(email)) {
                     if (!isDemoPassword(password)) return null;
                     try {

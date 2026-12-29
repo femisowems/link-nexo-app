@@ -10,7 +10,7 @@ import bcrypt from "bcryptjs";
 import { RATE_LIMITS, checkRateLimit, rateLimitMessage } from "@/lib/rate-limit";
 import { validateAvatarUrl } from "@/lib/avatar";
 import { ownsProfile } from "@/lib/ownership";
-import { isDemoEmail } from "@/lib/demo";
+import { isDemoEmail } from "@/lib/demo-account";
 
 // ─── Update Email ──────────────────────────────────────────────────────────────
 

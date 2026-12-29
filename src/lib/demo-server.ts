@@ -3,20 +3,19 @@ import { links, profiles, socials, users } from "@/db/schema";
 import { eq, ne, and } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import {
-    DEMO_EMAIL,
     DEMO_HANDLE,
     DEMO_LINKS,
     DEMO_NAME,
-    DEMO_PASSWORD,
     DEMO_PROFILE,
     DEMO_SOCIALS,
 } from "@/lib/demo";
+import { getDemoEmail, getDemoPassword } from "@/lib/demo-account";
 
 /**
  * Ensure the shared demo account exists and reset it to sample state.
  *
- * Called only from the credentials provider after the public demo
- * password has been verified. This is deliberately NOT an
+ * Called only from the credentials provider after the private demo
+ * password (server env only) has been verified. This is deliberately NOT an
  * unauthenticated reset endpoint: it can only ever touch the
  * dedicated demo user's own rows, and it runs as part of signing
  * that user in.
@@ -24,8 +23,12 @@ import {
  * to the labelled sample profile on the next demo sign-in.
  */
 export async function ensureDemoUser() {
+    const demoEmail = getDemoEmail();
+    const demoPassword = getDemoPassword();
+    if (!demoEmail || !demoPassword) return null;
+
     let user = await db.query.users.findFirst({
-        where: eq(users.email, DEMO_EMAIL),
+        where: eq(users.email, demoEmail),
     });
 
     if (!user) {
@@ -33,26 +36,27 @@ export async function ensureDemoUser() {
             .insert(users)
             .values({
                 name: DEMO_NAME,
-                email: DEMO_EMAIL,
+                email: demoEmail,
                 emailVerified: new Date(),
-                // Public demo password (displayed on /login); email and
+                // Private demo password from server env; email and
                 // password changes are blocked for this account.
-                password: await bcrypt.hash(DEMO_PASSWORD, 12),
+                password: await bcrypt.hash(demoPassword, 12),
             })
             .returning();
         user = created;
     } else {
-        // Keep the demo password set to the public demo password and
-        // the account sample-labelled, even if something changed it.
+        // Keep the demo password in sync with the private env value
+        // (this is what rotates it) and the account sample-labelled,
+        // even if something changed it.
         const passwordOk =
-            !!user.password && (await bcrypt.compare(DEMO_PASSWORD, user.password));
+            !!user.password && (await bcrypt.compare(demoPassword, user.password));
         if (!passwordOk || user.name !== DEMO_NAME) {
             await db
                 .update(users)
                 .set({
                     password: passwordOk
                         ? user.password
-                        : await bcrypt.hash(DEMO_PASSWORD, 12),
+                        : await bcrypt.hash(demoPassword, 12),
                     name: DEMO_NAME,
                 })
                 .where(eq(users.id, user.id));
@@ -122,5 +126,5 @@ export async function ensureDemoUser() {
         }))
     );
 
-    return { id: user.id, name: DEMO_NAME, email: DEMO_EMAIL };
+    return { id: user.id, name: DEMO_NAME, email: demoEmail };
 }
