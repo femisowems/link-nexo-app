@@ -14,13 +14,12 @@ import { getDemoEmail, getDemoPassword } from "@/lib/demo-account";
 /**
  * Ensure the shared demo account exists and reset it to sample state.
  *
- * Called only from src/auth.ts: the one-click demo provider, or the
- * credentials provider after the private demo password (server env
- * only) has been verified. This is deliberately NOT an
+ * Called only from src/auth.ts, from the credentials provider after
+ * the private demo password (server env only) has been verified. This is deliberately NOT an
  * unauthenticated reset endpoint: it can only ever touch the
  * dedicated demo user's own rows, and it runs as part of signing
  * that user in.
- * Whatever a previous visitor changed in the demo admin is wiped back
+ * Whatever was changed in the demo admin is wiped back
  * to the labelled sample profile on the next demo sign-in.
  */
 export async function ensureDemoUser() {

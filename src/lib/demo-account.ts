@@ -6,9 +6,9 @@ import { timingSafeEqual } from "node:crypto";
  * The demo username and password live exclusively in the
  * DEMO_ACCOUNT_EMAIL / DEMO_ACCOUNT_PASSWORD environment variables
  * (set in Vercel, never committed, never shipped to the client).
- * They are not displayed anywhere in the public UI: visitors enter
- * the demo with the one-click button, and the password remains a
- * private form sign-in for the account owner. If either variable is
+ * They are not displayed anywhere in the public UI, and there is no
+ * public demo panel or one-click sign-in: the password is a private
+ * form sign-in for the account owner only. If either variable is
  * unset, demo sign-in is disabled and no email is treated as the
  * demo account.
  *
