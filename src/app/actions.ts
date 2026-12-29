@@ -105,7 +105,7 @@ export async function requestPasswordReset(email: string) {
     );
     if (!limit.allowed) return { error: rateLimitMessage(limit.retryAfterSeconds) };
 
-    // The demo password is public and cannot be reset.
+    // The demo password is private (server env only) and cannot be reset.
     if (isDemoEmail(normalizedEmail)) return { success: true };
 
     // Always return success to avoid leaking which emails are registered

@@ -1,9 +1,11 @@
 /**
  * Admin demo sample content.
  *
- * The demo is a single sample-labelled account whose credentials are
- * private: they live only in server environment variables (see
- * src/lib/demo-account.ts) and are never displayed in the public UI.
+ * The demo is a single sample-labelled account entered with one click
+ * from the login page (the "demo" provider in src/auth.ts). Its
+ * credentials are private: they live only in server environment
+ * variables (see src/lib/demo-account.ts), are never displayed in the
+ * public UI, and still work in the normal login form for the owner.
  * src/auth.ts resets the demo profile to this sample state on every
  * successful demo sign-in (see src/lib/demo-server.ts). Account-level
  * changes (email, password, profile create/delete, password reset)
